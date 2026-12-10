@@ -5,7 +5,7 @@
    Il nome cache è derivato dall'hash del contenuto a ogni build
    (scripts/build.mjs): ogni cambio invalida la cache da solo.
    ========================================================================= */
-const CACHE_NAME = 'bassmate-v2-95cae40ccfa2';
+const CACHE_NAME = 'bassmate-v2-0f0699361195';
 
 const APP_SHELL = [
   './',
