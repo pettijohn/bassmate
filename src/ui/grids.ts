@@ -97,7 +97,9 @@ function neck(strings, frets, idx) {
 
   const grid = document.createElement('div');
   grid.className = 'fb-grid';
-  for (let s = 0; s < strings; s++) {
+  // labels sono low→high (index 0 = corda più bassa): si disegnano dal basso
+  // dell'array verso l'alto della pagina, così la corda più bassa resta in fondo.
+  for (let s = strings - 1; s >= 0; s--) {
     const row = document.createElement('div');
     row.className = 'fb-row';
     row.appendChild(cell('fb-cell fb-open-col gneck-str', labels[s] || ''));

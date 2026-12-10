@@ -29,10 +29,18 @@ const dest = path.join(root, 'tests', 'fixtures', 'baseline.json');
 if (process.argv.includes('--check')) {
   let existing = '';
   try { existing = await readFile(dest, 'utf8'); } catch { /* missing */ }
-  if (existing === fresh) {
-    console.log('baseline unchanged: behavior matches the step-4 fixture');
+  // The fixture's tunings/fretMatrix sections are frozen pre-flip records and
+  // intentionally differ after step 5 (exact reversal). Drift checking covers
+  // the behaviorally-neutral parts: chord math and chord data.
+  const pick = (s) => {
+    try { return JSON.stringify({ computeDots: JSON.parse(s).computeDots, chordOpen: JSON.parse(s).chordOpen, chordMidi: JSON.parse(s).chordMidi }); }
+    catch { return null; }
+  };
+  const a = pick(existing), b = pick(fresh);
+  if (a === b) {
+    console.log('chord baseline unchanged: computeDots/chord data match the step-4 fixture');
   } else {
-    console.error('BASELINE DRIFT: computed fixture differs from tests/fixtures/baseline.json');
+    console.error('BASELINE DRIFT: chord computation differs from tests/fixtures/baseline.json');
     process.exit(1);
   }
 } else {

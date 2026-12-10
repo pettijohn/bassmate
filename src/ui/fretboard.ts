@@ -46,7 +46,10 @@ export function renderFretboard(container) {
   const grid = document.createElement('div');
   grid.className = 'fb-grid';
 
-  tuning.notes.forEach((openPc, si) => {
+  // Righe dall'alto: index strings-1 (corda più alta) in cima, index 0 (più
+  // bassa) in fondo. I dati TUNINGS sono ordinati low→high (index 0 = bassa).
+  for (let si = tuning.strings - 1; si >= 0; si--) {
+    const openPc = tuning.notes[si];
     const row = document.createElement('div');
     row.className = 'fb-row';
 
@@ -80,7 +83,7 @@ export function renderFretboard(container) {
       row.appendChild(c);
     }
     grid.appendChild(row);
-  });
+  }
 
   fb.appendChild(grid);
   container.replaceChildren(fb);

@@ -224,18 +224,20 @@ export const GENRES = {
   pop:   { it: 'Pop',   en: 'Pop',   emoji: '✨', scales: ['major','minor','majPenta','minPenta','majTriad','minTriad'] },
 };
 
-/* Bassi: 4/5/6 corde e accordature alternate. Estensibile con nuove voci. */
+/* Bassi: 4/5/6 corde e accordature alternate. Estensibile con nuove voci.
+   Ordine corde: dal LOW al HIGH (index 0 = corda più bassa). */
 export const TUNINGS = {
-  'std-4':   { strings: 4, notes: [7,2,9,4],       labels: ['G','D','A','E'],         midiBase: [43,38,33,28],          it: 'Standard (4)',   en: 'Standard (4)',   short: 'Std 4' },
-  'dropd-4': { strings: 4, notes: [7,2,9,2],       labels: ['G','D','A','D'],         midiBase: [43,38,33,26],          it: 'Drop D',          en: 'Drop D',          short: 'Drop D' },
-  'eb-4':    { strings: 4, notes: [6,1,8,3],       labels: ['G♭','D♭','A♭','E♭'],     midiBase: [42,37,32,27],          it: 'Mezzo tono sotto', en: 'Half-Step Down', short: 'E♭ 4' },
-  'dropc-4': { strings: 4, notes: [5,0,7,0],       labels: ['F','C','G','C'],         midiBase: [41,36,31,24],          it: 'Drop C',          en: 'Drop C',          short: 'Drop C' },
-  'bstd-4':  { strings: 4, notes: [2,9,4,11],      labels: ['D','A','E','B'],         midiBase: [38,33,28,23],          it: 'B Standard (4)',  en: 'B Standard (4)',  short: 'B Std 4' },
-  'std-5':   { strings: 5, notes: [7,2,9,4,11],    labels: ['G','D','A','E','B'],     midiBase: [43,38,33,28,23],       it: 'Standard (5)',   en: 'Standard (5)',   short: 'Std 5' },
-  'std-6':   { strings: 6, notes: [0,7,2,9,4,11],  labels: ['C','G','D','A','E','B'], midiBase: [48,43,38,33,28,23],    it: 'Standard (6)',   en: 'Standard (6)',   short: 'Std 6' },
+  'std-4':   { strings: 4, notes: [4,9,2,7],       labels: ['E','A','D','G'],         midiBase: [28,33,38,43],          it: 'Standard (4)',   en: 'Standard (4)',   short: 'Std 4' },
+  'dropd-4': { strings: 4, notes: [2,9,2,7],       labels: ['D','A','D','G'],         midiBase: [26,33,38,43],          it: 'Drop D',          en: 'Drop D',          short: 'Drop D' },
+  'eb-4':    { strings: 4, notes: [3,8,1,6],       labels: ['E♭','A♭','D♭','G♭'],     midiBase: [27,32,37,42],          it: 'Mezzo tono sotto', en: 'Half-Step Down', short: 'E♭ 4' },
+  'dropc-4': { strings: 4, notes: [0,7,0,5],       labels: ['C','G','C','F'],         midiBase: [24,31,36,41],          it: 'Drop C',          en: 'Drop C',          short: 'Drop C' },
+  'bstd-4':  { strings: 4, notes: [11,4,9,2],      labels: ['B','E','A','D'],         midiBase: [23,28,33,38],          it: 'B Standard (4)',  en: 'B Standard (4)',  short: 'B Std 4' },
+  'std-5':   { strings: 5, notes: [11,4,9,2,7],    labels: ['B','E','A','D','G'],     midiBase: [23,28,33,38,43],       it: 'Standard (5)',   en: 'Standard (5)',   short: 'Std 5' },
+  'std-6':   { strings: 6, notes: [11,4,9,2,7,0],  labels: ['B','E','A','D','G','C'], midiBase: [23,28,33,38,43,48],    it: 'Standard (6)',   en: 'Standard (6)',   short: 'Std 6' },
 };
 
-export const THICKNESS = { 4: [1.5,2.5,3.5,4.5], 5: [1.5,2,3,4,5], 6: [1,1.5,2,3,4,5] };
+/* Spessore corde indicizzato come TUNINGS (index 0 = corda più bassa = più spessa). */
+export const THICKNESS = { 4: [4.5,3.5,2.5,1.5], 5: [5,4,3,2,1.5], 6: [5,4,3,2,1.5,1] };
 export const FRETS = 17;
 export const BOX = 5;
 export const MARKERS = [3,5,7,9,12,15,17];

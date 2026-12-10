@@ -298,7 +298,8 @@ function renderBoard(board) {
   for (let f = 1; f <= mf; f++) fnums.appendChild(cell('fb-fnum', String(f)));
   fb.appendChild(fnums);
   const grid = document.createElement('div'); grid.className = 'fb-grid';
-  for (let s = 0; s < tn.strings; s++) {
+  // Righe low→high inverted: corda più bassa (index 0) in fondo alla griglia.
+  for (let s = tn.strings - 1; s >= 0; s--) {
     const row = document.createElement('div'); row.className = 'fb-row';
     for (let f = 0; f <= mf; f++) {
       const c = document.createElement('div');
