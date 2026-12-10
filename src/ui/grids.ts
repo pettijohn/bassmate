@@ -50,7 +50,7 @@ export function buildGrids(sectionEl) {
   bind();
   syncSeg();
   render();
-  document.querySelectorAll('#grids [data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll<HTMLElement>('#grids [data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
 }
 
 function syncSeg() {

@@ -84,7 +84,7 @@ export function buildMetro(sectionEl) {
   buildGrooves();
   bind();
   syncPlay(metro.running);
-  document.querySelectorAll('#metro [data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll<HTMLElement>('#metro [data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
 }
 
 function buildBeats() {
@@ -99,8 +99,8 @@ function buildGrooves() {
 
 function syncBpm() {
   const n = host.querySelector('#mBpm'), s = host.querySelector('#mSlider'), term = host.querySelector('#mTerm');
-  if (n) n.textContent = metro.bpm;
-  if (s) s.value = metro.bpm;
+  if (n) n.textContent = String(metro.bpm);
+  if (s) (s as HTMLInputElement).value = String(metro.bpm);
   if (term) term.textContent = bpmTerm(metro.bpm);
 }
 function syncPlay(running) {
@@ -138,26 +138,26 @@ function bind() {
 /* eventi globali del motore (una volta sola; interrogano il DOM per id) */
 if (!window.__bmMetroBound) {
   window.__bmMetroBound = true;
-  window.addEventListener('bm:beat', e => {
-    document.querySelectorAll('#metro .tp-dot').forEach((d, i) => d.classList.toggle('hit', i === e.detail));
+  window.addEventListener('bm:beat', (e: any) => {
+    document.querySelectorAll<HTMLElement>('#metro .tp-dot').forEach((d, i) => d.classList.toggle('hit', i === e.detail));
   });
   window.addEventListener('bm:bpm', () => {
     const n = document.getElementById('mBpm'), s = document.getElementById('mSlider'), term = document.getElementById('mTerm');
-    if (n) n.textContent = metro.bpm; if (s) s.value = metro.bpm;
+    if (n) n.textContent = String(metro.bpm); if (s) (s as HTMLInputElement).value = String(metro.bpm);
     if (term) term.textContent = bpmTerm(metro.bpm);
   });
-  window.addEventListener('bm:sig', e => {
-    document.querySelectorAll('#metro #mSig button').forEach(x => x.classList.toggle('on', +x.dataset.v === e.detail));
+  window.addEventListener('bm:sig', (e: any) => {
+    document.querySelectorAll<HTMLElement>('#metro #mSig button').forEach(x => x.classList.toggle('on', +x.dataset.v === e.detail));
     const beatsEl = document.querySelector('#metro #mBeats');
     if (beatsEl) beatsEl.innerHTML = Array.from({ length: metro.beats }, (_, i) => `<span class="tp-dot${i === 0 ? ' accent' : ''}"></span>`).join('');
   });
-  window.addEventListener('bm:sub', e => {
-    document.querySelectorAll('#metro #mSub button').forEach(x => x.classList.toggle('on', +x.dataset.v === e.detail));
+  window.addEventListener('bm:sub', (e: any) => {
+    document.querySelectorAll<HTMLElement>('#metro #mSub button').forEach(x => x.classList.toggle('on', +x.dataset.v === e.detail));
   });
-  window.addEventListener('bm:groove', e => {
-    document.querySelectorAll('#metro #mGroove .chip').forEach(x => x.classList.toggle('on', x.dataset.groove === e.detail));
+  window.addEventListener('bm:groove', (e: any) => {
+    document.querySelectorAll<HTMLElement>('#metro #mGroove .chip').forEach(x => x.classList.toggle('on', x.dataset.groove === e.detail));
   });
-  window.addEventListener('bm:run', e => {
+  window.addEventListener('bm:run', (e: any) => {
     const p = document.getElementById('mPlay'); if (!p) return;
     p.textContent = e.detail ? '❚❚' : '▶';
     p.classList.toggle('on', e.detail);

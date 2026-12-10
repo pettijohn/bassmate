@@ -12,6 +12,24 @@ import { getAudioCtx } from './synth.js';
 import { GROOVE_LIBRARY, scheduleDrumStep, preloadDrumSamples } from './drums.js';
 
 class GrooveEngine {
+  declare groove: any;
+  declare bpm: number;
+  declare volume: number;
+  declare running: boolean;
+  declare mutes: Record<string, boolean>;
+  declare countInEnabled: boolean;
+  declare isCountingIn: boolean;
+  declare countInBeat: number;
+  declare timeTrainer: { enabled: boolean; barsOn: number; barsOff: number };
+  declare speedTrainer: { enabled: boolean; bpmIncr: number; everyBars: number; maxBpm: number };
+  declare currentStep: number;
+  declare currentBar: number;
+  declare nextStepTime: number;
+  declare timerId: any;
+  declare lookahead: number;
+  declare scheduleAheadTime: number;
+  declare listeners: Set<(e: any) => void>;
+
   constructor() {
     this.groove = JSON.parse(JSON.stringify(GROOVE_LIBRARY[0])); // deep copy per permettere modifiche live
     this.bpm = this.groove.bpm;

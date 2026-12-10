@@ -37,7 +37,7 @@ export function buildTransport() {
     p.textContent = metro.running ? '❚❚' : '▶';
     p.classList.toggle('on', metro.running);
   }
-  document.querySelectorAll('#transport [data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll<HTMLElement>('#transport [data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
 }
 
 function buildBeats() {
@@ -64,25 +64,25 @@ function bind() {
    Condivisi con la pagina Metro tramite gli eventi del motore. */
 if (!window.__bmTransportBound) {
   window.__bmTransportBound = true;
-  window.addEventListener('bm:beat', e => {
-    document.querySelectorAll('#transport .tp-dot').forEach((d, i) => d.classList.toggle('hit', i === e.detail));
+  window.addEventListener('bm:beat', (e: any) => {
+    document.querySelectorAll<HTMLElement>('#transport .tp-dot').forEach((d, i) => d.classList.toggle('hit', i === e.detail));
   });
   window.addEventListener('bm:bpm', () => {
     const n = document.getElementById('tpBpm'), s = document.getElementById('tpSlider');
-    if (n) n.textContent = metro.bpm; if (s) s.value = metro.bpm;
+    if (n) n.textContent = String(metro.bpm); if (s) (s as HTMLInputElement).value = String(metro.bpm);
   });
-  window.addEventListener('bm:sig', e => {
-    document.querySelectorAll('#transport #tpSig button').forEach(x => x.classList.toggle('on', +x.dataset.v === e.detail));
+  window.addEventListener('bm:sig', (e: any) => {
+    document.querySelectorAll<HTMLElement>('#transport #tpSig button').forEach(x => x.classList.toggle('on', +x.dataset.v === e.detail));
     const h = document.getElementById('transport');
     if (h) {
       const el = h.querySelector('#tpBeats');
       if (el) el.innerHTML = Array.from({ length: metro.beats }, (_, i) => `<span class="tp-dot" data-b="${i}"></span>`).join('');
     }
   });
-  window.addEventListener('bm:sub', e => {
-    document.querySelectorAll('#transport #tpSub button').forEach(x => x.classList.toggle('on', +x.dataset.v === e.detail));
+  window.addEventListener('bm:sub', (e: any) => {
+    document.querySelectorAll<HTMLElement>('#transport #tpSub button').forEach(x => x.classList.toggle('on', +x.dataset.v === e.detail));
   });
-  window.addEventListener('bm:run', e => {
+  window.addEventListener('bm:run', (e: any) => {
     const p = document.getElementById('tpPlay'); if (!p) return;
     p.textContent = e.detail ? '❚❚' : '▶';
     p.classList.toggle('on', e.detail);

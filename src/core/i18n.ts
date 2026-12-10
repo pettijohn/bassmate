@@ -112,10 +112,10 @@ export function t(key) {
 
 /** Applica le traduzioni a tutti gli elementi marcati nel DOM. */
 export function applyI18n(rootEl = document) {
-  rootEl.querySelectorAll('[data-i18n]').forEach(el => {
+  rootEl.querySelectorAll<HTMLElement>('[data-i18n]').forEach(el => {
     el.textContent = t(el.dataset.i18n);
   });
-  rootEl.querySelectorAll('[data-i18n-title]').forEach(el => {
+  rootEl.querySelectorAll<HTMLElement>('[data-i18n-title]').forEach(el => {
     el.title = t(el.dataset.i18nTitle);
     el.setAttribute('aria-label', t(el.dataset.i18nTitle));
   });

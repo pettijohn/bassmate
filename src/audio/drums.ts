@@ -708,7 +708,7 @@ export const GROOVE_LIBRARY = [
 ];
 
 /** Programma gli hit di batteria allo step `si` (0-15) del pattern `dp` con opzioni di mute. */
-export function scheduleDrumStep(si, time, dp, vol = 1.0, opts = {}) {
+export function scheduleDrumStep(si, time, dp, vol = 1.0, opts: Record<string, any> = {}) {
   const muteK = !!opts.muteKick;
   const muteS = !!opts.muteSnare;
   const muteH = !!opts.muteHihat;

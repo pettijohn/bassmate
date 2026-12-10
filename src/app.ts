@@ -45,14 +45,14 @@ function buildNav() {
     const top = document.createElement('button');
     top.className = 'pill' + (active ? ' on' : '');
     top.dataset.view = item.id; top.textContent = label;
-    if (!item.ready) { top.disabled = true; top.style.opacity = .4; top.title = 'Presto'; }
+    if (!item.ready) { top.disabled = true; (top.style as any).opacity = .4; top.title = 'Presto'; }
     nav.appendChild(top);
 
     const bt = document.createElement('button');
     bt.className = active ? 'on' : '';
     bt.dataset.view = item.id;
     bt.innerHTML = `<span class="ic">${icon(item.icon, 22)}</span><span>${label}</span>`;
-    if (!item.ready) bt.style.opacity = .4;
+    if (!item.ready) (bt.style as any).opacity = .4;
     bar.appendChild(bt);
   });
 }
@@ -64,7 +64,7 @@ function switchView(id) {
   if (state.activeView === 'groove' && id !== 'groove') stopGrooveTrainer();
   state.activeView = id;
   document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === id));
-  document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === id));
+  document.querySelectorAll<HTMLElement>('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === id));
   if (id === 'chords' && !chordsBuilt) { buildChords($('#chords')); chordsBuilt = true; }
   if (id === 'metro' && !metroBuilt) { buildMetro($('#metro')); metroBuilt = true; }
   if (id === 'groove' && !grooveBuilt) { buildGrooveTrainer($('#groove')); grooveBuilt = true; }
@@ -96,7 +96,7 @@ function buildHeaderIcons() {
   $('#helpBtn').innerHTML = icon('help');
   $('#donateBtn').innerHTML = icon('donate');
 }
-function syncSeg(id, val) { document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle('on', b.dataset.v === val)); }
+function syncSeg(id, val) { document.querySelectorAll<HTMLElement>(`#${id} button`).forEach(b => b.classList.toggle('on', b.dataset.v === val)); }
 
 function syncPosBar() {
   const show = state.view === 'box';
@@ -163,7 +163,7 @@ function init() {
 
   window.addEventListener('bm:play-scale', playScale);
   window.addEventListener('keydown', e => {
-    if (e.target.matches('input, select, textarea')) return;
+    if ((e.target as HTMLElement).matches('input, select, textarea')) return;
     if (e.key === 'ArrowRight') set({ root: (+state.root + 1) % 12 });
     else if (e.key === 'ArrowLeft') set({ root: (+state.root + 11) % 12 });
     else if (e.key === ' ') { e.preventDefault(); playScale(); }

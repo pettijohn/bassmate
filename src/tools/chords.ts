@@ -47,7 +47,7 @@ function buildRoot() {
   CHORD_NOTES.forEach((n, i) => {
     const b = document.createElement('button');
     b.className = 'pill' + (i === +state.root ? ' on' : '');
-    b.dataset.root = i; b.textContent = n;
+    b.dataset.root = String(i); b.textContent = n;
     el.appendChild(b);
   });
 }

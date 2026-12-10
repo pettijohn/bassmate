@@ -260,7 +260,7 @@ export function refreshStudio() {
   renderSummary();
   syncActive();
   // applica i18n agli elementi appena creati
-  document.querySelectorAll('#studio [data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll<HTMLElement>('#studio [data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
 }
 
 export function syncActive() {

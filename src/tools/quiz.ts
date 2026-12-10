@@ -91,7 +91,7 @@ export function buildQuiz(sectionEl) {
   bind();
   syncSetup();
   showBest();
-  document.querySelectorAll('#quiz [data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll<HTMLElement>('#quiz [data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
 }
 
 function showBest() {
@@ -143,7 +143,7 @@ function start() {
 function end(stopped) {
   QZ.running = false;
   clearInterval(QZ.timerId);
-  if (QZ.score > QZ.best) { QZ.best = QZ.score; localStorage.setItem('bm2_quiz_best', QZ.best); }
+  if (QZ.score > QZ.best) { QZ.best = QZ.score; localStorage.setItem('bm2_quiz_best', String(QZ.best)); }
   const rank = [...RANKS].reverse().find(r => QZ.score >= r.min) || RANKS[0];
   const res = host.querySelector('#quizResult');
   host.querySelector('#quizPlay').classList.add('hide');

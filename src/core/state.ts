@@ -49,7 +49,7 @@ function parseUrlParams() {
     }
   }
 
-  const patch = {};
+  const patch: Record<string, any> = {};
   const r = params.get('r') ?? params.get('root');
   if (r !== null) {
     const rTrim = r.trim().toLowerCase();
@@ -109,7 +109,7 @@ export const state = {
   activeView: urlInit.activeView ?? 'studio',       // studio | chords | metro | tuner | quiz | tab
 };
 
-const subs = new Set();
+const subs = new Set<(s: typeof state, changed: string[]) => void>();
 
 /** Sottoscrive ai cambi di stato. Ritorna funzione di unsubscribe. */
 export function subscribe(fn) {
@@ -122,7 +122,7 @@ function persist(key) {
 }
 
 /** Aggiorna una o più chiavi e notifica i sottoscrittori una sola volta. */
-export function set(patch) {
+export function set(patch: Record<string, any>) {
   const changed = [];
   for (const [k, v] of Object.entries(patch)) {
     if (state[k] !== v) { state[k] = v; persist(k); changed.push(k); }

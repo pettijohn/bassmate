@@ -29,8 +29,8 @@ export function renderFretboard(container) {
 
   const fb = document.createElement('div');
   fb.className = 'fb' + (state.hand === 'left' ? ' fb-left' : '');
-  fb.dataset.strings = tuning.strings;
-  fb.style.setProperty('--nfrets', FRETS);
+  fb.dataset.strings = String(tuning.strings);
+  fb.style.setProperty('--nfrets', String(FRETS));
 
   // riga numeri tasto
   const fnums = document.createElement('div');
