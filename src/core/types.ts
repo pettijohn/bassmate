@@ -4,8 +4,12 @@
    last index = highest. All TUNINGS arrays follow this order.
    ========================================================================= */
 
+export type ChordProfile = 'guitar-standard' | 'bass-fourths' | 'bass-drop' | 'viola-fifths' | 'new-standard';
+
 export interface Tuning {
   strings: number;
+  /** Human fingering vocabulary used by the chord library. */
+  chordProfile?: ChordProfile;
   /** Open-string pitch classes (0-11), low → high. */
   notes: number[];
   /** Display labels (may use flats), low → high. */

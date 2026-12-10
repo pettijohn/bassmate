@@ -20,22 +20,16 @@ const viola = TUNINGS['viola-4'] as any;
 const nstd6 = TUNINGS['nstd-6'] as any;
 
 describe('chord diagram notation', () => {
-  it('viola-4 open C major shows × above the unplayed 4th string, aligned with the open-marker row', () => {
+  it('viola-4 open C major prefers the four-string nut form with no mute marker', () => {
     const major = CHORD_TYPES.find(c => c.id === 'major')!;
-    const vs = chordVoicings('viola-4', major, 0);
-    const v = vs.find(v => v.dots[0].strIdx === 0 && v.dots[0].fret === 0);
-    expect(v).toBeDefined();
+    const v = chordVoicings('viola-4', major, 0)[0];
+    expect(v.shapeName).toBe('Nut-position four-string chord');
+    expect(v.dots.map(d => d.fret)).toEqual([0, 0, 2, 3]);
     const doc = parse(buildSVG(v, viola));
-    const mutes = [...doc.querySelectorAll('.cd-mute')];
-    expect(mutes.length).toBe(1); // string 3 (A) is not played
-    expect(mutes[0].textContent).toBe('×');
-    // aligned with the hollow open-marker row at NUT_Y - 8 = 24
+    expect(doc.querySelectorAll('.cd-mute').length).toBe(0);
     const openCircles = [...doc.querySelectorAll('.cd-ropen, .cd-iopen')];
-    expect(openCircles.length).toBe(2); // C3 and G3 open; E4 is fretted
+    expect(openCircles.length).toBe(2); // open C and G
     for (const c of openCircles) expect(c.getAttribute('cy')).toBe('24');
-    expect(mutes[0].getAttribute('y')).toBe('24');
-    // × sits over the unplayed string column (sx(3)), not over a played string
-    expect(mutes[0].getAttribute('x')).toBe(String(15 + (3 * 63) / 3));
   });
 
   it('every unplayed string gets exactly one × and played strings get none', () => {

@@ -1,11 +1,11 @@
 /* =========================================================================
-   CHORDS — libreria accordi tuning-driven.
-   Standard guitar uses curated human fingering templates. Other tunings use
-   deriveVoicings(), which enumerates compact interval shapes from the active
-   tuning (TUNINGS, low→high). chordVoicings() selects the correct strategy.
+   CHORDS — tuning-driven chord library.
+   Every supported tuning selects a curated human fingering profile. The
+   generic deriveVoicings() engine remains available only as a fallback for
+   future unsupported tunings.
    ========================================================================= */
 import { TUNINGS } from './theory.js';
-import type { Tuning, ChordSpec, ChordDot, ChordBarre, DerivedVoicing } from './types.js';
+import type { Tuning, ChordProfile, ChordSpec, ChordDot, ChordBarre, DerivedVoicing } from './types.js';
 
 export const CHORD_NOTES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 
@@ -237,6 +237,422 @@ function guitarVoicings(tuning: Tuning, spec: ChordSpec, rootPc: number): Derive
     .map(item => item.voicing);
 }
 
+/* ---------- Human shapes for the remaining tuning families ---------- */
+
+interface RelativeShapeNote {
+  stringOffset: number;
+  fretOffset: number;
+  degree: string;
+}
+
+interface RelativeShapeBarre {
+  fretOffset: number;
+  fromStringOffset: number;
+  toStringOffset: number;
+}
+
+interface InstrumentShapeTemplate {
+  name: string;
+  notes: RelativeShapeNote[];
+  /** Omit to try every root string on which the template fits. */
+  rootStrings?: number[];
+  barres: RelativeShapeBarre[];
+}
+
+const relativeShape = (
+  name: string,
+  notes: [stringOffset: number, fretOffset: number, degree: string][],
+  rootStrings?: number[],
+  barres: RelativeShapeBarre[] = [],
+): InstrumentShapeTemplate => ({
+  name,
+  rootStrings,
+  barres,
+  notes: notes.map(([stringOffset, fretOffset, degree]) => ({ stringOffset, fretOffset, degree })),
+});
+
+/** Human bass grips for instruments tuned in fourths. */
+const BASS_FOURTHS_SHAPES: Record<string, InstrumentShapeTemplate[]> = {
+  power5: [
+    relativeShape('Power shape', [[0, 0, 'R'], [1, 2, '5']]),
+  ],
+  octave: [
+    relativeShape('Octave shape', [[0, 0, 'R'], [2, 2, '8']]),
+  ],
+  power5oct: [
+    relativeShape('Power + octave shape', [[0, 0, 'R'], [1, 2, '5'], [2, 2, '8']]),
+  ],
+  major: [
+    relativeShape('Closed major triad', [[0, 0, 'R'], [1, -1, '3'], [2, -3, '5']]),
+    relativeShape('Major inversion', [[-1, 0, '5'], [0, 0, 'R'], [1, -1, '3']]),
+    relativeShape('Major tenth shape', [[0, 0, 'R'], [1, 2, '5'], [3, 1, '3']]),
+  ],
+  minor: [
+    relativeShape('Closed minor triad', [[0, 0, 'R'], [1, -2, '♭3'], [2, -3, '5']]),
+    relativeShape('Minor inversion', [[-1, 0, '5'], [0, 0, 'R'], [1, -2, '♭3']]),
+    relativeShape('Minor tenth shape', [[0, 0, 'R'], [1, 2, '5'], [3, 0, '♭3']]),
+  ],
+  sus2: [
+    relativeShape('Suspended 2 shape', [[0, 0, 'R'], [1, -3, '2'], [2, -3, '5']]),
+  ],
+  sus4: [
+    relativeShape('Suspended 4 shape', [[0, 0, 'R'], [1, 0, '4'], [2, -3, '5']]),
+  ],
+  aug: [
+    relativeShape('Augmented triad', [[0, 0, 'R'], [1, -1, '3'], [2, -2, '♯5']]),
+  ],
+  dim: [
+    relativeShape('Diminished triad', [[0, 0, 'R'], [1, -2, '♭3'], [2, -4, '♭5']]),
+  ],
+  dom7: [
+    relativeShape('Dominant shell', [[0, 0, 'R'], [1, -1, '3'], [2, 0, '♭7']]),
+  ],
+  maj7: [
+    relativeShape('Major 7 shell', [[0, 0, 'R'], [1, -1, '3'], [2, 1, '7']]),
+  ],
+  min7: [
+    relativeShape('Minor 7 shell', [[0, 0, 'R'], [1, -2, '♭3'], [2, 0, '♭7']]),
+  ],
+};
+
+/** Low-string grips unique to bass drop tunings. */
+const DROP_LOW_SHAPES: Record<string, InstrumentShapeTemplate[]> = {
+  power5: [relativeShape('Drop power shape', [[0, 0, 'R'], [1, 0, '5']], [0], [
+    { fretOffset: 0, fromStringOffset: 0, toStringOffset: 1 },
+  ])],
+  octave: [relativeShape('Drop octave shape', [[0, 0, 'R'], [2, 0, '8']], [0])],
+  power5oct: [relativeShape('One-finger drop power shape', [[0, 0, 'R'], [1, 0, '5'], [2, 0, '8']], [0], [
+    { fretOffset: 0, fromStringOffset: 0, toStringOffset: 2 },
+  ])],
+  major: [
+    relativeShape('Open-position drop major', [[0, 0, 'R'], [1, 0, '5'], [2, 4, '3']], [0]),
+    relativeShape('Drop major chord', [[0, 0, 'R'], [1, 0, '5'], [2, 0, 'R'], [3, -1, '3']], [0]),
+  ],
+  minor: [
+    relativeShape('Open-position drop minor', [[0, 0, 'R'], [1, 0, '5'], [2, 3, '♭3']], [0]),
+    relativeShape('Drop minor chord', [[0, 0, 'R'], [1, 0, '5'], [2, 0, 'R'], [3, -2, '♭3']], [0]),
+  ],
+  sus2: [
+    relativeShape('Open-position drop sus2', [[0, 0, 'R'], [1, 0, '5'], [2, 2, '2']], [0]),
+    relativeShape('Drop suspended 2 chord', [[0, 0, 'R'], [1, 0, '5'], [2, 0, 'R'], [3, -3, '2']], [0]),
+  ],
+  sus4: [relativeShape('One-finger drop sus4', [[0, 0, 'R'], [1, 0, '5'], [2, 0, 'R'], [3, 0, '4']], [0], [
+    { fretOffset: 0, fromStringOffset: 0, toStringOffset: 3 },
+  ])],
+  aug: [
+    relativeShape('Open-position drop augmented', [[0, 0, 'R'], [1, 1, '♯5'], [2, 4, '3']], [0]),
+    relativeShape('Drop augmented chord', [[0, 0, 'R'], [1, 1, '♯5'], [2, 0, 'R'], [3, -1, '3']], [0]),
+  ],
+  dim: [
+    relativeShape('Open-position drop diminished', [[0, 0, 'R'], [2, 3, '♭3'], [3, 1, '♭5']], [0]),
+    relativeShape('Drop diminished chord', [[0, 0, 'R'], [1, -1, '♭5'], [2, 0, 'R'], [3, -2, '♭3']], [0]),
+  ],
+  dom7: [
+    relativeShape('Open-position drop dominant', [[0, 0, 'R'], [1, 3, '♭7'], [2, 4, '3']], [0]),
+    relativeShape('Drop dominant shell', [[0, 0, 'R'], [2, -2, '♭7'], [3, -1, '3']], [0]),
+  ],
+  maj7: [
+    relativeShape('Open-position drop major 7', [[0, 0, 'R'], [1, 4, '7'], [2, 4, '3']], [0]),
+    relativeShape('Drop major 7 shell', [[0, 0, 'R'], [2, -1, '7'], [3, -1, '3']], [0]),
+  ],
+  min7: [
+    relativeShape('Open-position drop minor 7', [[0, 0, 'R'], [1, 3, '♭7'], [2, 3, '♭3']], [0]),
+    relativeShape('Drop minor 7 shell', [[0, 0, 'R'], [2, -2, '♭7'], [3, -2, '♭3']], [0]),
+  ],
+};
+
+const DROP_SHAPES: Record<string, InstrumentShapeTemplate[]> = Object.fromEntries(
+  CHORD_TYPES.map(spec => [
+    spec.id,
+    [
+      ...(DROP_LOW_SHAPES[spec.id] || []),
+      ...(BASS_FOURTHS_SHAPES[spec.id] || []).map(template => ({ ...template, rootStrings: [1] })),
+    ],
+  ]),
+);
+
+/** Adjacent-string shapes for instruments tuned in fifths. */
+const FIFTHS_THREE_STRING_SHAPES: Record<string, InstrumentShapeTemplate[]> = {
+  power5: [relativeShape('Adjacent fifth', [[0, 0, 'R'], [1, 0, '5']])],
+  octave: [
+    relativeShape('Cross-string octave', [[0, 0, 'R'], [2, -2, '8']]),
+    relativeShape('Adjacent octave', [[0, 0, 'R'], [1, 5, '8']]),
+  ],
+  power5oct: [relativeShape('Fifths power chord', [[0, 0, 'R'], [1, 0, '5'], [2, -2, '8']])],
+  major: [
+    relativeShape('Major root-position triple-stop', [[0, 0, 'R'], [1, 0, '5'], [2, 2, '3']]),
+    relativeShape('Major first-inversion triple-stop', [[-1, -1, '3'], [0, 0, 'R'], [1, 0, '5']]),
+    relativeShape('Major second-inversion triple-stop', [[-2, -3, '5'], [-1, -1, '3'], [0, 0, 'R']]),
+  ],
+  minor: [
+    relativeShape('Minor root-position triple-stop', [[0, 0, 'R'], [1, 0, '5'], [2, 1, '♭3']]),
+    relativeShape('Minor first-inversion triple-stop', [[-1, -2, '♭3'], [0, 0, 'R'], [1, 0, '5']]),
+    relativeShape('Minor second-inversion triple-stop', [[-2, -3, '5'], [-1, -2, '♭3'], [0, 0, 'R']]),
+  ],
+  sus2: [relativeShape('Suspended 2 triple-stop', [[0, 0, 'R'], [1, 0, '5'], [2, 0, '2']])],
+  sus4: [relativeShape('Suspended 4 triple-stop', [[0, 0, 'R'], [1, 0, '5'], [2, 3, '4']])],
+  aug: [
+    relativeShape('Augmented root-position triple-stop', [[0, 0, 'R'], [1, 1, '♯5'], [2, 2, '3']]),
+    relativeShape('Augmented first-inversion triple-stop', [[-1, -1, '3'], [0, 0, 'R'], [1, 1, '♯5']]),
+    relativeShape('Augmented second-inversion triple-stop', [[-2, -2, '♯5'], [-1, -1, '3'], [0, 0, 'R']]),
+  ],
+  dim: [
+    relativeShape('Diminished root-position triple-stop', [[0, 0, 'R'], [1, -1, '♭5'], [2, 1, '♭3']]),
+    relativeShape('Diminished first-inversion triple-stop', [[-1, -2, '♭3'], [0, 0, 'R'], [1, -1, '♭5']]),
+    relativeShape('Diminished second-inversion triple-stop', [[-2, -4, '♭5'], [-1, -2, '♭3'], [0, 0, 'R']]),
+  ],
+  dom7: [relativeShape('Dominant triple-stop', [[0, 0, 'R'], [1, 3, '♭7'], [2, 2, '3']])],
+  maj7: [relativeShape('Major 7 triple-stop', [[0, 0, 'R'], [1, 4, '7'], [2, 2, '3']])],
+  min7: [relativeShape('Minor 7 triple-stop', [[0, 0, 'R'], [1, 3, '♭7'], [2, 1, '♭3']])],
+};
+
+const FIFTHS_FOUR_STRING_SHAPES: Record<string, InstrumentShapeTemplate[]> = {
+  major: [
+    relativeShape('Four-string major root position', [[0, 0, 'R'], [1, 0, '5'], [2, 2, '3'], [3, 3, 'R']]),
+    relativeShape('Four-string major first inversion', [[-1, -1, '3'], [0, 0, 'R'], [1, 0, '5'], [2, 2, '3']]),
+    relativeShape('Four-string major second inversion A', [[-2, -3, '5'], [-1, -1, '3'], [0, 0, 'R'], [1, -3, '3']]),
+    relativeShape('Four-string major second inversion B', [[-2, -3, '5'], [-1, -1, '3'], [0, 0, 'R'], [1, 0, '5']]),
+  ],
+  minor: [
+    relativeShape('Four-string minor root position', [[0, 0, 'R'], [1, 0, '5'], [2, 1, '♭3'], [3, 3, 'R']]),
+    relativeShape('Four-string minor first inversion A', [[-1, -2, '♭3'], [0, 0, 'R'], [1, 0, '5'], [2, 1, '♭3']]),
+    relativeShape('Four-string minor first inversion B', [[-1, -2, '♭3'], [0, 0, 'R'], [1, 0, '5'], [2, -2, 'R']]),
+    relativeShape('Four-string minor second inversion', [[-2, -3, '5'], [-1, -2, '♭3'], [0, 0, 'R'], [1, 0, '5']]),
+  ],
+  maj7: [
+    relativeShape('Four-string major 7 root position', [[0, 0, 'R'], [1, 0, '5'], [2, 2, '3'], [3, 2, '7']]),
+    relativeShape('Four-string major 7 first inversion', [[-1, -1, '3'], [0, 0, 'R'], [1, 0, '5'], [2, -3, '7']]),
+  ],
+  min7: [
+    relativeShape('Four-string minor 7 root position', [[0, 0, 'R'], [1, 0, '5'], [2, 1, '♭3'], [3, 1, '♭7']]),
+    relativeShape('Four-string minor 7 first inversion', [[-3, 0, '♭3'], [-2, 0, '♭7'], [-1, 2, '5'], [0, 0, 'R']]),
+  ],
+  dim: [
+    relativeShape('Four-string diminished root position', [[0, 0, 'R'], [1, -1, '♭5'], [2, 1, '♭3'], [3, 3, 'R']]),
+    relativeShape('Four-string diminished first inversion', [[-1, -2, '♭3'], [0, 0, 'R'], [1, -1, '♭5'], [2, 1, '♭3']]),
+    relativeShape('Four-string diminished second inversion', [[-2, -4, '♭5'], [-1, -2, '♭3'], [0, 0, 'R'], [1, -4, '♭3']]),
+  ],
+  aug: [
+    relativeShape('Four-string augmented root position', [[0, 0, 'R'], [1, 1, '♯5'], [2, 2, '3'], [3, 3, 'R']]),
+    relativeShape('Four-string augmented first inversion', [[-1, -1, '3'], [0, 0, 'R'], [1, 1, '♯5'], [2, 2, '3']]),
+    relativeShape('Four-string augmented second inversion', [[-2, -2, '♯5'], [-1, -1, '3'], [0, 0, 'R'], [1, 1, '♯5']]),
+  ],
+  dom7: [
+    relativeShape('Four-string dominant 7 root position', [[0, 0, 'R'], [1, 0, '5'], [2, 2, '3'], [3, 1, '♭7']]),
+    relativeShape('Four-string dominant 7 first inversion', [[-3, 1, '3'], [-2, 0, '♭7'], [-1, 2, '5'], [0, 0, 'R']]),
+    relativeShape('Four-string dominant 7 third inversion', [[-2, 0, '♭7'], [-1, -1, '3'], [0, 0, 'R'], [1, 0, '5']]),
+  ],
+  sus4: [
+    relativeShape('Four-string sus4 root position A', [[0, 0, 'R'], [1, -2, '4'], [2, -2, 'R'], [3, -2, '5']]),
+    relativeShape('Four-string sus4 root position B', [[0, 0, 'R'], [1, 0, '5'], [2, 3, '4'], [3, 3, 'R']]),
+    relativeShape('Four-string sus4 second inversion', [[-1, 2, '5'], [0, 0, 'R'], [1, 0, '5'], [2, 3, '4']]),
+  ],
+  sus2: [
+    relativeShape('Four-string sus2 root position', [[0, 0, 'R'], [1, 0, '5'], [2, 0, '2'], [3, -2, '5']]),
+    relativeShape('Four-string sus2 first inversion', [[-3, -1, '2'], [-2, -3, '5'], [-1, -3, '2'], [0, 0, 'R']]),
+    relativeShape('Four-string sus2 second inversion A', [[-1, 2, '5'], [0, 0, 'R'], [1, 0, '5'], [2, 0, '2']]),
+    relativeShape('Four-string sus2 second inversion B', [[-2, -3, '5'], [-1, -3, '2'], [0, 0, 'R'], [1, 0, '5']]),
+  ],
+};
+
+const FIFTHS_SHAPES: Record<string, InstrumentShapeTemplate[]> = Object.fromEntries(
+  CHORD_TYPES.map(spec => [
+    spec.id,
+    [...(FIFTHS_FOUR_STRING_SHAPES[spec.id] || []), ...(FIFTHS_THREE_STRING_SHAPES[spec.id] || [])],
+  ]),
+);
+
+/**
+ * Four-string CGDA grips from the nut-position tenor-guitar chart. F minor is
+ * corrected to 0-1-3-3 so every sounding string is a valid chord tone.
+ */
+const VIOLA_NUT_FRETS: Partial<Record<string, number[][]>> = {
+  major: [
+    [0, 0, 2, 3], [1, 1, 3, 4], [2, 2, 4, 5], [3, 3, 5, 6],
+    [4, 4, 6, 7], [0, 2, 3, 0], [1, 3, 4, 4], [2, 0, 0, 2],
+    [3, 1, 1, 3], [1, 2, 2, 0], [2, 3, 3, 1], [3, 4, 4, 2],
+  ],
+  minor: [
+    [0, 0, 1, 3], [1, 1, 2, 4], [2, 2, 3, 5], [3, 3, 4, 6],
+    [4, 4, 5, 7], [0, 1, 3, 3], [1, 2, 4, 4], [2, 0, 0, 1],
+    [3, 1, 1, 2], [0, 2, 2, 0], [1, 3, 3, 1], [2, 4, 4, 2],
+  ],
+  dom7: [
+    [0, 0, 2, 1], [1, 1, 3, 2], [2, 2, 4, 3], [3, 3, 5, 4],
+    [4, 4, 6, 5], [3, 2, 3, 3], [4, 3, 4, 4], [5, 0, 0, 2],
+    [0, 1, 4, 3], [1, 0, 2, 0], [2, 1, 3, 1], [3, 2, 4, 2],
+  ],
+};
+
+/** Compact grips that use New Standard Tuning's E-G top pair. */
+const NEW_STANDARD_TOP_SHAPES: Record<string, InstrumentShapeTemplate[]> = {
+  power5: [relativeShape('Upper inverted fifth', [[-1, 2, '5'], [0, 0, 'R']], [4])],
+  octave: [relativeShape('Upper A octave', [[0, 0, 'R'], [2, 2, '8']], [3])],
+  power5oct: [relativeShape('Upper power chord', [[0, 0, 'R'], [1, 0, '5'], [2, 2, '8']], [3])],
+  major: [relativeShape('Upper major inversion', [[-1, 2, '5'], [0, 0, 'R'], [1, 1, '3']], [4])],
+  minor: [relativeShape('Upper minor inversion', [[-1, 2, '5'], [0, 0, 'R'], [1, 0, '♭3']], [4])],
+  sus2: [relativeShape('Upper suspended 2 inversion', [[-1, 2, '5'], [0, 0, 'R'], [1, -1, '2']], [4])],
+  sus4: [relativeShape('Upper suspended 4 inversion', [[-1, 2, '5'], [0, 0, 'R'], [1, 2, '4']], [4])],
+  aug: [relativeShape('Upper augmented inversion', [[-1, 3, '♯5'], [0, 0, 'R'], [1, 1, '3']], [4])],
+  dim: [relativeShape('Upper diminished inversion', [[-1, 1, '♭5'], [0, 0, 'R'], [1, 0, '♭3']], [4])],
+  dom7: [relativeShape('Upper dominant chord', [[-2, 0, '♭7'], [-1, 2, '5'], [0, 0, 'R'], [1, 1, '3']], [4])],
+  maj7: [relativeShape('Upper major 7 chord', [[-2, 1, '7'], [-1, 2, '5'], [0, 0, 'R'], [1, 1, '3']], [4])],
+  min7: [relativeShape('Upper minor 7 chord', [[-2, 0, '♭7'], [-1, 2, '5'], [0, 0, 'R'], [1, 0, '♭3']], [4])],
+};
+
+const NEW_STANDARD_SHAPES: Record<string, InstrumentShapeTemplate[]> = Object.fromEntries(
+  CHORD_TYPES.map(spec => [
+    spec.id,
+    [...(FIFTHS_SHAPES[spec.id] || []), ...(NEW_STANDARD_TOP_SHAPES[spec.id] || [])],
+  ]),
+);
+
+const PROFILE_SHAPES: Record<Exclude<ChordProfile, 'guitar-standard'>, Record<string, InstrumentShapeTemplate[]>> = {
+  'bass-fourths': BASS_FOURTHS_SHAPES,
+  'bass-drop': DROP_SHAPES,
+  'viola-fifths': FIFTHS_SHAPES,
+  'new-standard': NEW_STANDARD_SHAPES,
+};
+
+const DEGREE_PITCH_CLASS: Record<string, number> = {
+  R: 0,
+  '2': 2,
+  '♭3': 3,
+  '3': 4,
+  '4': 5,
+  '♭5': 6,
+  '5': 7,
+  '♯5': 8,
+  '♭7': 10,
+  '7': 11,
+  '8': 0,
+};
+
+function degreeForPitch(spec: ChordSpec, pitchFromRoot: number): string | null {
+  const index = spec.intervals.findIndex(interval => interval % 12 === pitchFromRoot);
+  if (index >= 0) return spec.degrees[index];
+  // Seventh specs are shell definitions, but their four-string instrument
+  // forms conventionally retain the perfect fifth.
+  if (pitchFromRoot === 7 && ['dom7', 'maj7', 'min7'].includes(spec.id)) return '5';
+  return null;
+}
+
+function violaNutVoicing(tuning: Tuning, spec: ChordSpec, rootPc: number): DerivedVoicing[] {
+  const frets = VIOLA_NUT_FRETS[spec.id]?.[rootPc];
+  if (!frets || frets.length !== tuning.strings) return [];
+  const dots: ChordDot[] = [];
+  for (let strIdx = 0; strIdx < tuning.strings; strIdx++) {
+    const fret = frets[strIdx];
+    const pitchClass = (tuning.notes[strIdx] + fret) % 12;
+    const degree = degreeForPitch(spec, (pitchClass - rootPc + 12) % 12);
+    if (!degree) return [];
+    dots.push({
+      strIdx,
+      fret,
+      deg: degree,
+      isRoot: degree === 'R',
+      noteName: CHORD_NOTES[pitchClass],
+      midi: tuning.midiBase[strIdx] + fret,
+    });
+  }
+  if (!spec.degrees.every(degree => dots.some(dot => dot.deg === degree))) return [];
+  const root = dots.find(dot => dot.isRoot);
+  if (!root) return [];
+  return [{
+    rootLabel: tuning.labels[root.strIdx],
+    shapeName: 'Nut-position four-string chord',
+    barres: [],
+    dots,
+  }];
+}
+
+function instrumentVoicings(tuning: Tuning, profile: ChordProfile, spec: ChordSpec, rootPc: number): DerivedVoicing[] {
+  if (profile === 'guitar-standard') return guitarVoicings(tuning, spec, rootPc);
+  const templates = PROFILE_SHAPES[profile][spec.id] || [];
+  const found: { stringPenalty: number; registerPenalty: number; position: number; order: number; rootMidi: number; voicing: DerivedVoicing }[] = [];
+  const seen = new Set<string>();
+  const useRegisterFloor = profile === 'bass-fourths' || profile === 'bass-drop';
+  const isLowRegisterChord = !['power5', 'octave', 'power5oct'].includes(spec.id);
+
+  templates.forEach((template, order) => {
+    const rootStrings = template.rootStrings || Array.from({ length: tuning.strings }, (_, index) => index);
+    for (const rootString of rootStrings) {
+      if (rootString < 0 || rootString >= tuning.strings) continue;
+      for (let rootFret = 0; rootFret <= MAX_FRET; rootFret++) {
+        if ((tuning.notes[rootString] + rootFret) % 12 !== rootPc) continue;
+        const dots: ChordDot[] = [];
+        let valid = true;
+        for (const note of template.notes) {
+          const strIdx = rootString + note.stringOffset;
+          const fret = rootFret + note.fretOffset;
+          const degreePc = DEGREE_PITCH_CLASS[note.degree];
+          if (strIdx < 0 || strIdx >= tuning.strings || fret < 0 || fret > MAX_FRET || degreePc === undefined) {
+            valid = false;
+            break;
+          }
+          const pitchClass = (tuning.notes[strIdx] + fret) % 12;
+          if ((pitchClass - rootPc + 12) % 12 !== degreePc) {
+            valid = false;
+            break;
+          }
+          dots.push({
+            strIdx,
+            fret,
+            deg: note.degree,
+            isRoot: note.degree === 'R',
+            noteName: CHORD_NOTES[pitchClass],
+            midi: tuning.midiBase[strIdx] + fret,
+          });
+        }
+        if (!valid || !spec.degrees.every(degree => dots.some(dot => dot.deg === degree))) continue;
+        dots.sort((a, b) => a.strIdx - b.strIdx);
+        const key = dots.map(dot => `${dot.strIdx}:${dot.fret}`).join(',');
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const barres: ChordBarre[] = template.barres
+          .map(barre => ({
+            fret: rootFret + barre.fretOffset,
+            fromStr: rootString + barre.fromStringOffset,
+            toStr: rootString + barre.toStringOffset,
+          }))
+          .filter(barre => barre.fret > 0 && barre.fret <= MAX_FRET && barre.fromStr >= 0 && barre.toStr < tuning.strings);
+        const rootMidi = tuning.midiBase[rootString] + rootFret;
+        found.push({
+          stringPenalty: profile === 'viola-fifths' ? tuning.strings - dots.length : 0,
+          registerPenalty: useRegisterFloor && isLowRegisterChord && rootMidi < 35 ? 1 : 0,
+          position: Math.min(...dots.map(dot => dot.fret)),
+          order,
+          rootMidi,
+          voicing: {
+            rootLabel: tuning.labels[rootString],
+            shapeName: template.name,
+            barres,
+            dots,
+          },
+        });
+      }
+    }
+  });
+
+  const candidateLimit = profile === 'viola-fifths' ? 12 : 6;
+  const movable = found
+    .sort((a, b) => a.stringPenalty - b.stringPenalty
+      || a.registerPenalty - b.registerPenalty
+      || a.position - b.position
+      || a.order - b.order
+      || a.rootMidi - b.rootMidi)
+    .slice(0, candidateLimit)
+    .map(item => item.voicing);
+  if (profile !== 'viola-fifths') return movable;
+  const combined = [...violaNutVoicing(tuning, spec, rootPc), ...movable];
+  const unique = new Map<string, DerivedVoicing>();
+  for (const voicing of combined) {
+    const key = voicing.dots.map(dot => `${dot.strIdx}:${dot.fret}`).join(',');
+    if (!unique.has(key)) unique.set(key, voicing);
+  }
+  return [...unique.values()].slice(0, 12);
+}
+
 /* ---------- Derivazione dei voicing ---------- */
 
 /**
@@ -377,14 +793,13 @@ function complete(v: DerivedVoicing, tuning: Tuning): DerivedVoicing {
 }
 
 /**
- * Voicing per una specie di accordo, una root e una accordatura: DERIVA le
- * forme sulla tuning e le trasporta sulla root richiesta (stessa forma
- * relativa). Ritorna [] se nessuna forma resta sul manico (fret > MAX_FRET).
+ * Returns human fingering templates for supported tuning profiles. Future
+ * tunings without a profile fall back to compact derived voicings.
  */
 export function chordVoicings(tuningKey: string, spec: ChordSpec, rootPc: number): DerivedVoicing[] {
   const tuning = (TUNINGS as Record<string, Tuning>)[tuningKey];
   if (!tuning) return [];
-  if (tuningKey === 'gtr-6') return guitarVoicings(tuning, spec, rootPc);
+  if (tuning.chordProfile) return instrumentVoicings(tuning, tuning.chordProfile, spec, rootPc);
   return deriveVoicings(tuning, spec)
     .map(v => transpose(v, tuning, rootPc))
     .filter((v): v is DerivedVoicing => v !== null);

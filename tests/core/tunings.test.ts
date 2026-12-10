@@ -20,6 +20,16 @@ describe('TUNINGS integrity', () => {
     expect(TUNINGS['gtr-6'].midiBase).toEqual([40, 45, 50, 55, 59, 64]);
   });
 
+  it('assigns an explicit human chord profile to every tuning', () => {
+    expect(TUNINGS['gtr-6'].chordProfile).toBe('guitar-standard');
+    for (const key of ['std-4', 'eb-4', 'bstd-4', 'std-5', 'std-6'] as const)
+      expect(TUNINGS[key].chordProfile).toBe('bass-fourths');
+    for (const key of ['dropd-4', 'dropc-4'] as const)
+      expect(TUNINGS[key].chordProfile).toBe('bass-drop');
+    expect(TUNINGS['viola-4'].chordProfile).toBe('viola-fifths');
+    expect(TUNINGS['nstd-6'].chordProfile).toBe('new-standard');
+  });
+
   for (const key of keys) {
     const tn = TUNINGS[key] as any;
     describe(key, () => {

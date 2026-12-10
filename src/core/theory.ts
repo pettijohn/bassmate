@@ -227,16 +227,16 @@ export const GENRES = {
 /* Bassi: 4/5/6 corde e accordature alternate. Estensibile con nuove voci.
    Ordine corde: dal LOW al HIGH (index 0 = corda più bassa). */
 export const TUNINGS = {
-  'std-4':   { strings: 4, notes: [4,9,2,7],       labels: ['E','A','D','G'],         midiBase: [28,33,38,43],          it: 'Standard (4)',   en: 'Standard (4)',   short: 'Std 4' },
-  'dropd-4': { strings: 4, notes: [2,9,2,7],       labels: ['D','A','D','G'],         midiBase: [26,33,38,43],          it: 'Drop D',          en: 'Drop D',          short: 'Drop D' },
-  'eb-4':    { strings: 4, notes: [3,8,1,6],       labels: ['E♭','A♭','D♭','G♭'],     midiBase: [27,32,37,42],          it: 'Mezzo tono sotto', en: 'Half-Step Down', short: 'E♭ 4' },
-  'dropc-4': { strings: 4, notes: [0,7,0,5],       labels: ['C','G','C','F'],         midiBase: [24,31,36,41],          it: 'Drop C',          en: 'Drop C',          short: 'Drop C' },
-  'bstd-4':  { strings: 4, notes: [11,4,9,2],      labels: ['B','E','A','D'],         midiBase: [23,28,33,38],          it: 'B Standard (4)',  en: 'B Standard (4)',  short: 'B Std 4' },
-  'std-5':   { strings: 5, notes: [11,4,9,2,7],    labels: ['B','E','A','D','G'],     midiBase: [23,28,33,38,43],       it: 'Standard (5)',   en: 'Standard (5)',   short: 'Std 5' },
-  'std-6':   { strings: 6, notes: [11,4,9,2,7,0],  labels: ['B','E','A','D','G','C'], midiBase: [23,28,33,38,43,48],    it: 'Standard (6)',   en: 'Standard (6)',   short: 'Std 6' },
-  'gtr-6':   { strings: 6, notes: [4,9,2,7,11,4],  labels: ['E','A','D','G','B','E'], midiBase: [40,45,50,55,59,64],    it: 'Chitarra (6)',   en: 'Guitar (6)',     short: 'Gtr 6' },
-  'viola-4': { strings: 4, notes: [0,7,2,9],       labels: ['C','G','D','A'],         midiBase: [48,55,62,69],          it: 'Viola (4)',      en: 'Viola (4)',       short: 'Viola' },
-  'nstd-6':  { strings: 6, notes: [0,7,2,9,4,7],   labels: ['C','G','D','A','E','G'], midiBase: [36,43,50,57,64,67],    it: 'New Standard (6)', en: 'New Standard (6)', short: 'NST 6' },
+  'std-4':   { strings: 4, chordProfile: 'bass-fourths',    notes: [4,9,2,7],       labels: ['E','A','D','G'],         midiBase: [28,33,38,43],          it: 'Standard (4)',   en: 'Standard (4)',   short: 'Std 4' },
+  'dropd-4': { strings: 4, chordProfile: 'bass-drop',       notes: [2,9,2,7],       labels: ['D','A','D','G'],         midiBase: [26,33,38,43],          it: 'Drop D',          en: 'Drop D',          short: 'Drop D' },
+  'eb-4':    { strings: 4, chordProfile: 'bass-fourths',    notes: [3,8,1,6],       labels: ['E♭','A♭','D♭','G♭'],     midiBase: [27,32,37,42],          it: 'Mezzo tono sotto', en: 'Half-Step Down', short: 'E♭ 4' },
+  'dropc-4': { strings: 4, chordProfile: 'bass-drop',       notes: [0,7,0,5],       labels: ['C','G','C','F'],         midiBase: [24,31,36,41],          it: 'Drop C',          en: 'Drop C',          short: 'Drop C' },
+  'bstd-4':  { strings: 4, chordProfile: 'bass-fourths',    notes: [11,4,9,2],      labels: ['B','E','A','D'],         midiBase: [23,28,33,38],          it: 'B Standard (4)',  en: 'B Standard (4)',  short: 'B Std 4' },
+  'std-5':   { strings: 5, chordProfile: 'bass-fourths',    notes: [11,4,9,2,7],    labels: ['B','E','A','D','G'],     midiBase: [23,28,33,38,43],       it: 'Standard (5)',   en: 'Standard (5)',   short: 'Std 5' },
+  'std-6':   { strings: 6, chordProfile: 'bass-fourths',    notes: [11,4,9,2,7,0],  labels: ['B','E','A','D','G','C'], midiBase: [23,28,33,38,43,48],    it: 'Standard (6)',   en: 'Standard (6)',   short: 'Std 6' },
+  'gtr-6':   { strings: 6, chordProfile: 'guitar-standard', notes: [4,9,2,7,11,4],  labels: ['E','A','D','G','B','E'], midiBase: [40,45,50,55,59,64],    it: 'Chitarra (6)',   en: 'Guitar (6)',     short: 'Gtr 6' },
+  'viola-4': { strings: 4, chordProfile: 'viola-fifths',    notes: [0,7,2,9],       labels: ['C','G','D','A'],         midiBase: [48,55,62,69],          it: 'Viola (4)',      en: 'Viola (4)',       short: 'Viola' },
+  'nstd-6':  { strings: 6, chordProfile: 'new-standard',    notes: [0,7,2,9,4,7],   labels: ['C','G','D','A','E','G'], midiBase: [36,43,50,57,64,67],    it: 'New Standard (6)', en: 'New Standard (6)', short: 'NST 6' },
 };
 
 /* Spessore corde indicizzato come TUNINGS (index 0 = corda più bassa = più spessa). */
