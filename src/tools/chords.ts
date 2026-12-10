@@ -19,7 +19,7 @@ export function buildChords(sectionEl) {
   host.innerHTML = `
     <div style="margin-bottom:14px">
       <div class="head-eyebrow" data-i18n="chords_lib">Libreria accordi</div>
-      <h2 style="font-size:clamp(22px,3vw,30px)">${state.lang === 'it' ? 'Accordi per Basso' : 'Bass Chords'}</h2>
+      <h2 style="font-size:clamp(22px,3vw,30px)" data-i18n="chords_title">Accordi</h2>
       <p class="muted" style="font-size:13px" data-i18n="chords_sub">Accordi per l'accordatura selezionata</p>
     </div>
     <div class="card card-pad" style="margin-bottom:16px">
@@ -37,9 +37,9 @@ export function buildChords(sectionEl) {
       </div>
     </div>
     <div class="legend" style="margin-bottom:12px">
-      <div class="li"><span class="ld" style="background:var(--root-c)"></span>Root</div>
-      <div class="li"><span class="ld" style="background:var(--note-c)"></span>Intervallo</div>
-      <div class="li"><span class="ld" style="border:2px solid var(--note-c)"></span>Corda vuota</div>
+      <div class="li"><span class="ld" style="background:var(--root-c)"></span><span data-i18n="chords_legend_root">Fondamentale</span></div>
+      <div class="li"><span class="ld" style="background:var(--note-c)"></span><span data-i18n="chords_legend_interval">Intervallo</span></div>
+      <div class="li"><span class="ld" style="border:2px solid var(--note-c)"></span><span data-i18n="chords_legend_open">Corda vuota</span></div>
     </div>
     <div class="chord-grid" id="chGrid"></div>
   `;

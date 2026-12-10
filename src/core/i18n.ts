@@ -31,7 +31,11 @@ export const DICT = {
     harmonization: 'Armonizzazione', harm_na: 'Disponibile per scale a 7 note.',
     // transport / metronomo
     tempo: 'Tempo', subdivision: 'Suddivisione', bpm: 'BPM',
-    ch_on: 'su', chords_lib: 'Libreria accordi', chords_sub: 'Accordi per l\'accordatura selezionata',
+    ch_on: 'su', chords_lib: 'Libreria accordi', chords_title: 'Accordi', chords_sub: 'Accordi per l\'accordatura selezionata',
+    chords_legend_root: 'Fondamentale', chords_legend_interval: 'Intervallo', chords_legend_open: 'Corda vuota',
+    gt_user_pattern: 'Pattern personale', gt_modified: 'Modificato',
+    gt_feel_swing: 'Andamento: rilassato / swing', gt_feel_straight: 'Andamento: regolare',
+    gt_play_stop: 'Avvia / Ferma', gt_count_in_title: 'Quattro click di avvio',
     metronome: 'Metronomo', groove: 'Groove', advanced_opts: 'Opzioni avanzate',
     drums: 'Batteria', speed_trainer: 'Speed trainer', bpm_every: 'BPM ogni', beats_unit: 'battiti', volume: 'Volume',
     // quiz
@@ -77,7 +81,11 @@ export const DICT = {
     listen: 'Listen', filters: 'Filters', done: 'Done', share: 'Share', notes_count: 'notes',
     harmonization: 'Harmonization', harm_na: 'Available for 7-note scales.',
     tempo: 'Time', subdivision: 'Subdivision', bpm: 'BPM',
-    ch_on: 'on', chords_lib: 'Chord library', chords_sub: 'Chords for the selected tuning',
+    ch_on: 'on', chords_lib: 'Chord library', chords_title: 'Chords', chords_sub: 'Chords for the selected tuning',
+    chords_legend_root: 'Root', chords_legend_interval: 'Interval', chords_legend_open: 'Open string',
+    gt_user_pattern: 'User Pattern', gt_modified: 'Modified',
+    gt_feel_swing: 'Feel: Laid-Back / Swing', gt_feel_straight: 'Feel: Straight',
+    gt_play_stop: 'Play / Stop', gt_count_in_title: 'Four count-in clicks',
     metronome: 'Metronome', groove: 'Groove', advanced_opts: 'Advanced options',
     drums: 'Drums', speed_trainer: 'Speed trainer', bpm_every: 'BPM every', beats_unit: 'beats', volume: 'Volume',
     quiz_mode_lbl: 'Mode', mode_note: 'Note', mode_degree: 'Degree', mode_ear: 'Ear', mode_shape: 'Mystery',
@@ -111,7 +119,7 @@ export function t(key) {
 }
 
 /** Applica le traduzioni a tutti gli elementi marcati nel DOM. */
-export function applyI18n(rootEl = document) {
+export function applyI18n(rootEl: ParentNode = document) {
   rootEl.querySelectorAll<HTMLElement>('[data-i18n]').forEach(el => {
     el.textContent = t(el.dataset.i18n);
   });

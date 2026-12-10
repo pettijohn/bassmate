@@ -10,12 +10,12 @@ import { getAudioCtx, playNote } from '../audio/synth.js';
 const NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
 const REF_NOTES = [
-  { name: 'B0', midi: 23, freq: 30.9, label: 'Si (5/6c)' },
-  { name: 'E1', midi: 28, freq: 41.2, label: 'Mi (4c)' },
-  { name: 'A1', midi: 33, freq: 55.0, label: 'La (3c)' },
-  { name: 'D2', midi: 38, freq: 73.4, label: 'Re (2c)' },
-  { name: 'G2', midi: 43, freq: 98.0, label: 'Sol (1c)' },
-  { name: 'C3', midi: 48, freq: 130.8, label: 'Do (6c)' },
+  { name: 'B0', midi: 23, freq: 30.9, it: 'Si (5/6c)', en: 'B (5/6-string bass)' },
+  { name: 'E1', midi: 28, freq: 41.2, it: 'Mi (4c)', en: 'E (4th string)' },
+  { name: 'A1', midi: 33, freq: 55.0, it: 'La (3c)', en: 'A (3rd string)' },
+  { name: 'D2', midi: 38, freq: 73.4, it: 'Re (2c)', en: 'D (2nd string)' },
+  { name: 'G2', midi: 43, freq: 98.0, it: 'Sol (1c)', en: 'G (1st string)' },
+  { name: 'C3', midi: 48, freq: 130.8, it: 'Do (6c)', en: 'C (6-string bass)' },
 ];
 
 let host = null;
@@ -118,12 +118,21 @@ export function buildTuner(sectionEl) {
 
 function buildRefNotes() {
   const el = host.querySelector('#tuRef');
-  el.innerHTML = REF_NOTES.map(r => `
-    <button class="pill" data-midi="${r.midi}" style="padding:10px 16px;min-width:120px;text-align:left">
-      <div style="font-size:15px;font-weight:700">${r.name}</div>
-      <div class="muted" style="font-size:11px">${r.label} · ${r.freq} Hz</div>
-    </button>
-  `).join('');
+  for (const r of REF_NOTES) {
+    const button = document.createElement('button');
+    button.className = 'pill';
+    button.dataset.midi = String(r.midi);
+    button.style.cssText = 'padding:10px 16px;min-width:120px;text-align:left';
+    const name = document.createElement('div');
+    name.style.cssText = 'font-size:15px;font-weight:700';
+    name.textContent = r.name;
+    const detail = document.createElement('div');
+    detail.className = 'muted';
+    detail.style.fontSize = '11px';
+    detail.textContent = `${state.lang === 'it' ? r.it : r.en} · ${r.freq} Hz`;
+    button.append(name, detail);
+    el.append(button);
+  }
 
   el.addEventListener('click', e => {
     const b = e.target.closest('[data-midi]');

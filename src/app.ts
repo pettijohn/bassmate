@@ -29,12 +29,15 @@ const NAV = [
 ];
 
 const $ = sel => document.querySelector(sel);
-let chordsBuilt = false;
-let metroBuilt = false;
-let grooveBuilt = false;
-let tunerBuilt = false;
-let quizBuilt = false;
-let gridsBuilt = false;
+const toolBuilders: Record<string, (section: HTMLElement) => void> = {
+  chords: buildChords,
+  metro: buildMetro,
+  groove: buildGrooveTrainer,
+  tuner: buildTuner,
+  quiz: buildQuiz,
+  grids: buildGrids,
+};
+const builtTools = new Set<string>();
 
 function buildNav() {
   const nav = $('#navTabs'), bar = $('#tabbar');
@@ -65,12 +68,13 @@ function switchView(id) {
   state.activeView = id;
   document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === id));
   document.querySelectorAll<HTMLElement>('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === id));
-  if (id === 'chords' && !chordsBuilt) { buildChords($('#chords')); chordsBuilt = true; }
-  if (id === 'metro' && !metroBuilt) { buildMetro($('#metro')); metroBuilt = true; }
-  if (id === 'groove' && !grooveBuilt) { buildGrooveTrainer($('#groove')); grooveBuilt = true; }
-  if (id === 'tuner' && !tunerBuilt) { buildTuner($('#tuner')); tunerBuilt = true; }
-  if (id === 'quiz' && !quizBuilt) { buildQuiz($('#quiz')); quizBuilt = true; }
-  if (id === 'grids' && !gridsBuilt) { buildGrids($('#grids')); gridsBuilt = true; }
+  const build = toolBuilders[id];
+  if (build && !builtTools.has(id)) {
+    const section = document.getElementById(id);
+    build(section);
+    applyI18n(section);
+    builtTools.add(id);
+  }
 }
 
 /* ---------- tema ---------- */
@@ -149,13 +153,9 @@ function init() {
     const b = e.target.closest('[data-v]'); if (!b) return;
     set({ lang: b.dataset.v });
     syncSeg('langSeg', state.lang);
-    buildNav(); buildStudio(); buildTransport(); applyI18n(); renderAll();
-    if (chordsBuilt) buildChords($('#chords'));
-    if (metroBuilt) buildMetro($('#metro'));
-    if (grooveBuilt) buildGrooveTrainer($('#groove'));
-    if (tunerBuilt) buildTuner($('#tuner'));
-    if (quizBuilt) buildQuiz($('#quiz'));
-    if (gridsBuilt) buildGrids($('#grids'));
+    buildNav(); buildStudio(); buildTransport(); renderAll();
+    for (const id of builtTools) toolBuilders[id](document.getElementById(id));
+    applyI18n();
   });
 
   $('#posPrev').addEventListener('click', () => set({ boxStart: Math.max(0, state.boxStart - 1) }));
@@ -173,7 +173,7 @@ function init() {
     if (changed.some(k => ['root', 'scale', 'tuning', 'label', 'view', 'hand', 'boxStart', 'genre'].includes(k))) {
       renderAll();
     }
-    if (chordsBuilt && changed.some(k => k === 'root' || k === 'tuning')) refreshChords();
+    if (builtTools.has('chords') && changed.some(k => k === 'root' || k === 'tuning')) refreshChords();
   });
 }
 

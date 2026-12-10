@@ -18,6 +18,11 @@ import { getAudioCtx } from '../audio/synth.js';
 let host = null;
 let unsubscribeEngine = null;
 
+// Escape per interpolazioni in template innerHTML (nomi/generi utente).
+function esc(s: unknown): string {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
 // Tap tempo state
 let lastTap = 0;
 let tapDiffs = [];
@@ -77,31 +82,27 @@ export function stopGrooveTrainer() {
 function render() {
   const g = grooveEngine.groove;
   const isIt = state.lang === 'it';
-  const isCustom = !!g.isCustom;
 
+  // ast-grep-ignore: no-inner-html — struttura statica; valori utente via esc(), testi via t(), titolo live via renderTitle()/textContent
   host.innerHTML = `
     <div style="margin-bottom:16px">
-      <div class="head-eyebrow" data-i18n="groove_trainer">Groove Trainer</div>
+      <div class="head-eyebrow" data-i18n="groove_trainer">${t('groove_trainer')}</div>
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px">
-        <h2 style="font-size:clamp(22px,3vw,30px)" id="gtTitle">
-          ${g.name}
-          ${isCustom ? `<span class="gt-custom-badge" style="vertical-align:middle;margin-left:6px">User Pattern</span>` : ''}
-          ${g.isModified && !isCustom ? `<span class="chip" style="font-size:11px;vertical-align:middle;color:var(--accent)">✏️ Modificato</span>` : ''}
-        </h2>
+        <h2 style="font-size:clamp(22px,3vw,30px)" id="gtTitle"></h2>
         <div class="row" style="gap:8px">
-          <span class="chip on" id="gtGenre">${g.genre || 'Groove'}</span>
+          <span class="chip on" id="gtGenre">${esc(g.genre || 'Groove')}</span>
           <span class="chip" id="gtFeel" style="font-family:var(--font-mono)">
-            ${g.swing > 0 ? 'Feel: Laid-Back / Swing' : 'Feel: Straight'}
+            ${t(g.swing > 0 ? 'gt_feel_swing' : 'gt_feel_straight')}
           </span>
         </div>
       </div>
-      <p class="muted" id="gtDesc" style="font-size:13px;margin-top:4px">${isIt ? g.desc_it : g.desc_en}</p>
+      <p class="muted" id="gtDesc" style="font-size:13px;margin-top:4px">${esc(isIt ? g.desc_it : g.desc_en)}</p>
     </div>
 
     <!-- CONSOLE PRINCIPALE -->
     <div class="card card-pad gt-console">
       <div class="gt-top-bar">
-        <button class="gt-play-btn" id="gtPlay" aria-label="Play / Stop">▶</button>
+        <button class="gt-play-btn" id="gtPlay" aria-label="${t('gt_play_stop')}">▶</button>
 
         <div class="gt-bpm-zone">
           <div class="row" style="gap:6px;align-items:center">
@@ -119,7 +120,7 @@ function render() {
 
         <div class="gt-actions">
           <button class="pill" id="gtTap">TAP</button>
-          <button class="pill${grooveEngine.countInEnabled ? ' on' : ''}" id="gtCountIn" title="Pre-roll 4 click">
+          <button class="pill${grooveEngine.countInEnabled ? ' on' : ''}" id="gtCountIn" title="${t('gt_count_in_title')}">
             ${isIt ? '⏱️ 4 Click Avvio' : '⏱️ 4 Count-in'}
           </button>
         </div>
@@ -303,7 +304,7 @@ function render() {
             <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">
               ${isIt ? 'Nome del Pattern:' : 'Pattern Name:'}
             </label>
-            <input type="text" id="gtSaveName" class="tp-input" style="width:100%;padding:8px 12px;border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--border);color:var(--text)" placeholder="${isIt ? 'Es. Il Mio Funk Groove' : 'e.g. My Funk Groove'}" value="${g.name.replace(' (Copia)', '')}">
+            <input type="text" id="gtSaveName" class="tp-input" style="width:100%;padding:8px 12px;border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--border);color:var(--text)" placeholder="${isIt ? 'Es. Il Mio Funk Groove' : 'e.g. My Funk Groove'}" value="${esc(g.name.replace(' (Copia)', ''))}">
           </div>
           <div class="row" style="gap:10px">
             <div style="flex:1">
@@ -319,7 +320,7 @@ function render() {
                 <option value="Jazz"${g.genre === 'Jazz' ? ' selected' : ''}>Jazz</option>
                 <option value="Pop"${g.genre === 'Pop / Rock' ? ' selected' : ''}>Pop</option>
                 <option value="Latin / Bossa"${g.genre === 'Latin / Bossa' ? ' selected' : ''}>Latin / Bossa</option>
-                <option value="Personalizzato">Personalizzato</option>
+                <option value="Personalizzato">${isIt ? 'Personalizzato' : 'Custom'}</option>
               </select>
             </div>
             <div style="flex:1">
@@ -327,10 +328,10 @@ function render() {
                 ${isIt ? 'Feel Ritmico:' : 'Rhythmic Feel:'}
               </label>
               <select id="gtSaveFeel" class="tp-input" style="width:100%;padding:8px 12px;border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--border);color:var(--text)">
-                <option value="0"${!g.swing ? ' selected' : ''}>Straight (Dritto)</option>
-                <option value="0.12"${g.swing > 0 && g.swing < 0.2 ? ' selected' : ''}>Laid-Back (Micro-swing)</option>
+                <option value="0"${!g.swing ? ' selected' : ''}>${isIt ? 'Dritto' : 'Straight'}</option>
+                <option value="0.12"${g.swing > 0 && g.swing < 0.2 ? ' selected' : ''}>${isIt ? 'Laid-Back (micro-swing)' : 'Laid-Back (micro-swing)'}</option>
                 <option value="0.25"${g.swing >= 0.2 && g.swing < 0.3 ? ' selected' : ''}>Swing Jazz</option>
-                <option value="0.33"${g.swing >= 0.3 ? ' selected' : ''}>Shuffle Blues a terzine</option>
+                <option value="0.33"${g.swing >= 0.3 ? ' selected' : ''}>${isIt ? 'Shuffle Blues a terzine' : 'Triplet Shuffle Blues'}</option>
               </select>
             </div>
           </div>
@@ -343,6 +344,7 @@ function render() {
     </div>
   `;
 
+  renderTitle();
   renderMatrixRows();
   updateBassAdvice();
   renderGrooveCards();
@@ -353,10 +355,11 @@ function renderMatrixRows() {
   const matrix = host.querySelector('#gtMatrix');
   if (!matrix) return;
   const p = grooveEngine.groove.pattern;
+  const isIt = state.lang === 'it';
 
   const instruments = [
-    { key: 'kick',  label: 'Kick',  emoji: '🥁', hits: p.kick },
-    { key: 'snare', label: 'Snare', emoji: '🪘', hits: p.snare, clap: p.clap },
+    { key: 'kick',  label: isIt ? 'Cassa' : 'Kick',  emoji: '🥁', hits: p.kick },
+    { key: 'snare', label: isIt ? 'Rullante' : 'Snare', emoji: '🪘', hits: p.snare, clap: p.clap },
     { key: 'hihat', label: 'Hi-Hat',emoji: '🪙', hits: p.hihat, open: p.open_hihat },
     { key: 'ride',  label: 'Ride',  emoji: '🔔', hits: p.ride },
   ];
@@ -473,15 +476,22 @@ function handlePadClick(pad) {
   grooveEngine.groove.isModified = true;
   renderMatrixRows();
 
-  // Aggiorna indicatore titolo
-  const titleEl = host.querySelector('#gtTitle');
-  if (titleEl && !titleEl.textContent.includes('✏️')) {
-    titleEl.innerHTML = `
-      ${grooveEngine.groove.name}
-      ${grooveEngine.groove.isCustom ? `<span class="gt-custom-badge" style="vertical-align:middle;margin-left:6px">User Pattern</span>` : ''}
-      <span class="chip" style="font-size:11px;vertical-align:middle;color:var(--accent)">✏️ Modificato</span>
-    `;
-  }
+  renderTitle();
+}
+
+function renderTitle() {
+  const title = host.querySelector('#gtTitle');
+  const g = grooveEngine.groove;
+  title.textContent = g.name;
+  const badge = (className: string, style: string, text: string) => {
+    const el = document.createElement('span');
+    el.className = className;
+    el.style.cssText = style;
+    el.textContent = text;
+    title.append(' ', el);
+  };
+  if (g.isCustom) badge('gt-custom-badge', 'vertical-align:middle;margin-left:6px', t('gt_user_pattern'));
+  if (g.isModified) badge('chip', 'font-size:11px;vertical-align:middle;color:var(--accent)', `✏️ ${t('gt_modified')}`);
 }
 
 function updateBassAdvice() {
@@ -562,14 +572,14 @@ function renderGrooveCards() {
         <div class="gt-card${isSelected ? ' on' : ''}" data-gid="${g.id}" style="border-color:${isSelected ? 'var(--accent)' : 'rgba(255, 152, 0, 0.4)'}">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
             <div class="row" style="gap:6px;align-items:center">
-              <span class="gt-custom-badge">${g.genre || 'Custom'}</span>
+              <span class="gt-custom-badge">${esc(g.genre || (isIt ? 'Personalizzato' : 'Custom'))}</span>
               <span class="gt-card-bpm">${g.bpm} BPM</span>
             </div>
             <button class="gt-delete-btn" data-delete-gid="${g.id}" title="${isIt ? 'Elimina questo pattern' : 'Delete this pattern'}">🗑️</button>
           </div>
-          <h4 class="gt-card-title" style="margin-bottom:10px">${g.name}</h4>
+          <h4 class="gt-card-title" style="margin-bottom:10px">${esc(g.name)}</h4>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-size:12px">
-            <span style="color:var(--accent);font-weight:600">🎸 ${g.rec_root || 'E'} ${g.rec_scale || 'dorian'}</span>
+            <span style="color:var(--accent);font-weight:600">🎸 ${esc(g.rec_root || 'E')} ${esc(g.rec_scale || 'dorian')}</span>
             <button class="pill${isSelected ? ' on' : ''}" style="font-size:11px;padding:4px 10px">
               ${isSelected ? (isIt ? 'Attivo' : 'Active') : (isIt ? 'Seleziona' : 'Select')}
             </button>
@@ -609,7 +619,7 @@ function renderGrooveCards() {
         </div>
         <h4 class="gt-card-title" style="margin-bottom:10px">${g.name}</h4>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-size:12px">
-          <span style="color:var(--accent);font-weight:600">🎸 ${g.rec_root} ${g.rec_scale}</span>
+          <span style="color:var(--accent);font-weight:600">🎸 ${esc(g.rec_root)} ${esc(g.rec_scale)}</span>
           <button class="pill${isSelected ? ' on' : ''}" style="font-size:11px;padding:4px 10px">
             ${isSelected ? (isIt ? 'Attivo' : 'Active') : (isIt ? 'Seleziona' : 'Select')}
           </button>
