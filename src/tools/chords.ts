@@ -5,6 +5,7 @@
    Studio) e supportano 4/5/6 corde.
    ========================================================================= */
 import { state, set } from '../core/state.js';
+import { t } from '../core/i18n.js';
 import { TUNINGS } from '../core/theory.js';
 import { CHORD_NOTES, CHORD_TYPES, chordVoicings, chordField } from '../core/chords.js';
 import type { Tuning, DerivedVoicing } from '../core/types.js';
@@ -126,13 +127,21 @@ export function renderChords() {
       const card = document.createElement('button');
       card.className = 'chord-card';
       card.type = 'button';
-      card.innerHTML = `
-        <div class="card-name">${rootName}${ct.symbol}</div>
-        <div class="card-type">${chordField(ct, 'name', state.lang)}</div>
-        <div class="card-pos">${v.label}</div>
-        <div class="card-svg">${buildSVG(v, tuning)}</div>
-        <div class="card-notes">${v.dots.map(d => d.noteName).join(' · ')}</div>
-      `;
+      const addText = (className: string, text: string) => {
+        const el = document.createElement('div');
+        el.className = className;
+        el.textContent = text;
+        card.appendChild(el);
+      };
+      addText('card-name', `${rootName}${ct.symbol}`);
+      addText('card-type', chordField(ct, 'name', state.lang));
+      addText('card-pos', `${t('ch_on')} ${v.rootLabel}`);
+      const diagram = document.createElement('div');
+      diagram.className = 'card-svg';
+      const svg = new DOMParser().parseFromString(buildSVG(v, tuning), 'image/svg+xml');
+      diagram.appendChild(svg.documentElement);
+      card.appendChild(diagram);
+      addText('card-notes', v.dots.map(d => d.noteName).join(' · '));
       card.addEventListener('click', () => {
         const midis = v.dots.slice().sort((a, b) => a.midi - b.midi).map(d => d.midi);
         playSequence(midis, 0.12);

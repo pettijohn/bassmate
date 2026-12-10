@@ -109,9 +109,8 @@ export const CHORD_TYPES: ChordSpec[] = [
  * ≤ MAX_PITCH_SPAN, tasti 0..MAX_FRET) e deduplica per
  * (corda radice, forma relativa), preferendo il tasto radice più basso.
  *
- * Ritorna fino a VOICING_LIMIT voicing etichettati "on <corda>", ordinati per
- * corda radice (dalle più basse) — riproduce le forme classiche del vecchio
- * library ("on E", "on A", "on D" su standard 4 corde).
+ * Ritorna fino a VOICING_LIMIT voicing con il nome della corda radice,
+ * ordinati per corda radice (dalle più basse).
  */
 export function deriveVoicings(tuning: Tuning, spec: ChordSpec, limit = VOICING_LIMIT): DerivedVoicing[] {
   const n = tuning.strings;
@@ -194,13 +193,13 @@ function stringSubsets(n: number, min: number, m: number): number[][] {
 }
 
 function voicingFrom(dots: ChordDot[], rootLabel: string): DerivedVoicing {
-  return { label: `on ${rootLabel}`, dots };
+  return { rootLabel, dots };
 }
 
 /** Completa note/midi risolvendo i dati mancanti rispetto alla tuning. */
 function complete(v: DerivedVoicing, tuning: Tuning): DerivedVoicing {
   return {
-    label: v.label,
+    rootLabel: v.rootLabel,
     dots: v.dots.map(d => ({
       ...d,
       noteName: CHORD_NOTES[(tuning.notes[d.strIdx] + d.fret) % 12],
@@ -238,7 +237,7 @@ function transpose(v: DerivedVoicing, tuning: Tuning, rootPc: number): DerivedVo
     };
   });
   if (dots.some(d => d.fret < 0 || d.fret > MAX_FRET)) return null;
-  return { label: v.label, dots };
+  return { rootLabel: v.rootLabel, dots };
 }
 
 export function chordField(type: ChordSpec, field: 'name' | 'desc', lang: string): string {

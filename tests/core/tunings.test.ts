@@ -12,8 +12,12 @@ describe('TUNINGS integrity', () => {
 
   it('has the expected tunings', () => {
     expect(keys.sort()).toEqual(
-      ['bstd-4', 'dropc-4', 'dropd-4', 'eb-4', 'std-4', 'std-5', 'std-6', 'viola-4', 'nstd-6'].sort(),
+      ['bstd-4', 'dropc-4', 'dropd-4', 'eb-4', 'std-4', 'std-5', 'std-6', 'viola-4', 'nstd-6', 'gtr-6'].sort(),
     );
+  });
+
+  it('uses standard guitar tuning from low E2 to high E4', () => {
+    expect(TUNINGS['gtr-6'].midiBase).toEqual([40, 45, 50, 55, 59, 64]);
   });
 
   for (const key of keys) {

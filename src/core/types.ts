@@ -41,8 +41,8 @@ export interface ChordDot {
   midi: number;
 }
 
-/** A derived voicing: dots + a human label (e.g. "on E"). */
+/** A derived voicing: dots + the root string's label (UI prefixes it, e.g. "on C"). */
 export interface DerivedVoicing {
-  label: string;
+  rootLabel: string;
   dots: ChordDot[];
 }

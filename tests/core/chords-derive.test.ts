@@ -111,9 +111,8 @@ describe('deriveVoicings invariants', () => {
       const tn = TUNINGS[key] as any;
       for (const ct of CHORD_TYPES) {
         for (const v of deriveVoicings(tn, ct)) {
-          expect(v.label).toMatch(/^on /);
-          const rootLabel = v.label.slice(3);
-          expect(tn.labels).toContain(rootLabel);
+          const root = v.dots.find(d => d.isRoot)!;
+          expect(v.rootLabel).toBe(tn.labels[root.strIdx]);
         }
       }
     }
@@ -124,7 +123,7 @@ describe('chordVoicings root transposition', () => {
   it('transposed voicings keep the shape and land on the requested root', () => {
     fc.assert(
       fc.property(
-        fc.constantFrom('std-4', 'std-5', 'std-6', 'viola-4', 'nstd-6'),
+        fc.constantFrom(...tuningKeys),
         fc.constantFrom(...CHORD_TYPES.map(c => c.id)),
         fc.integer({ min: 0, max: 11 }),
         (key, ctId, rootPc) => {

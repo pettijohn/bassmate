@@ -31,7 +31,7 @@ export const DICT = {
     harmonization: 'Armonizzazione', harm_na: 'Disponibile per scale a 7 note.',
     // transport / metronomo
     tempo: 'Tempo', subdivision: 'Suddivisione', bpm: 'BPM',
-    chords_lib: 'Libreria accordi', chords_sub: 'Accordi per l\'accordatura selezionata',
+    ch_on: 'su', chords_lib: 'Libreria accordi', chords_sub: 'Accordi per l\'accordatura selezionata',
     metronome: 'Metronomo', groove: 'Groove', advanced_opts: 'Opzioni avanzate',
     drums: 'Batteria', speed_trainer: 'Speed trainer', bpm_every: 'BPM ogni', beats_unit: 'battiti', volume: 'Volume',
     // quiz
@@ -77,7 +77,7 @@ export const DICT = {
     listen: 'Listen', filters: 'Filters', done: 'Done', share: 'Share', notes_count: 'notes',
     harmonization: 'Harmonization', harm_na: 'Available for 7-note scales.',
     tempo: 'Time', subdivision: 'Subdivision', bpm: 'BPM',
-    chords_lib: 'Chord library', chords_sub: 'Chords for the selected tuning',
+    ch_on: 'on', chords_lib: 'Chord library', chords_sub: 'Chords for the selected tuning',
     metronome: 'Metronome', groove: 'Groove', advanced_opts: 'Advanced options',
     drums: 'Drums', speed_trainer: 'Speed trainer', bpm_every: 'BPM every', beats_unit: 'beats', volume: 'Volume',
     quiz_mode_lbl: 'Mode', mode_note: 'Note', mode_degree: 'Degree', mode_ear: 'Ear', mode_shape: 'Mystery',
