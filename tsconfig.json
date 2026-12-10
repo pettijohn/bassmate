@@ -19,5 +19,5 @@
     "verbatimModuleSyntax": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "tests", "playwright.config.ts", "scripts"]
+  "include": ["src", "tests", "playwright.config.ts", "vitest.config.ts", "scripts"]
 }

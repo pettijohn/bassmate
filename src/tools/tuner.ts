@@ -24,7 +24,7 @@ let stream = null;
 let analyser = null;
 let animId = null;
 
-function autoCorrelate(buf, sampleRate) {
+export function autoCorrelate(buf, sampleRate) {
   // Calcolo RMS per rilevare silenzio
   let rms = 0;
   for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
@@ -55,14 +55,16 @@ function autoCorrelate(buf, sampleRate) {
   return sampleRate / (safePos + shift);
 }
 
-function freqToNoteInfo(freq) {
-  // A4 = 440 Hz
+export function freqToNoteInfo(freq) {
+  // A4 = 440 Hz. Note names are indexed from C, so convert semitones-from-A4
+  // to MIDI (A4 = 69) before looking up the name. (Pre-fix, 440 Hz displayed
+  // as "C5" — note names were 3 semitones off; cents were always correct.)
   const semitones = 12 * Math.log2(freq / 440);
   const roundSemi = Math.round(semitones);
-  const noteIndex = ((roundSemi % 12) + 12) % 12;
-  const noteName = NOTES[noteIndex];
+  const midi = 69 + roundSemi;
+  const noteName = NOTES[((midi % 12) + 12) % 12];
   const cents = Math.round((semitones - roundSemi) * 100);
-  const octave = Math.floor((roundSemi + 57) / 12) + 1;
+  const octave = Math.floor(midi / 12) - 1;
   return { noteName, cents, octave };
 }
 

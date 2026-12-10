@@ -1,0 +1,10562 @@
+{
+ "_note": "Pre-flip baseline captured at step 4. Do not regenerate casually: step 5 (low-to-high flip) must keep computeDots and fret pitches identical.",
+ "tunings": {
+  "std-4": {
+   "strings": 4,
+   "notes": [
+    7,
+    2,
+    9,
+    4
+   ],
+   "labels": [
+    "G",
+    "D",
+    "A",
+    "E"
+   ],
+   "midiBase": [
+    43,
+    38,
+    33,
+    28
+   ]
+  },
+  "dropd-4": {
+   "strings": 4,
+   "notes": [
+    7,
+    2,
+    9,
+    2
+   ],
+   "labels": [
+    "G",
+    "D",
+    "A",
+    "D"
+   ],
+   "midiBase": [
+    43,
+    38,
+    33,
+    26
+   ]
+  },
+  "eb-4": {
+   "strings": 4,
+   "notes": [
+    6,
+    1,
+    8,
+    3
+   ],
+   "labels": [
+    "G♭",
+    "D♭",
+    "A♭",
+    "E♭"
+   ],
+   "midiBase": [
+    42,
+    37,
+    32,
+    27
+   ]
+  },
+  "dropc-4": {
+   "strings": 4,
+   "notes": [
+    5,
+    0,
+    7,
+    0
+   ],
+   "labels": [
+    "F",
+    "C",
+    "G",
+    "C"
+   ],
+   "midiBase": [
+    41,
+    36,
+    31,
+    24
+   ]
+  },
+  "bstd-4": {
+   "strings": 4,
+   "notes": [
+    2,
+    9,
+    4,
+    11
+   ],
+   "labels": [
+    "D",
+    "A",
+    "E",
+    "B"
+   ],
+   "midiBase": [
+    38,
+    33,
+    28,
+    23
+   ]
+  },
+  "std-5": {
+   "strings": 5,
+   "notes": [
+    7,
+    2,
+    9,
+    4,
+    11
+   ],
+   "labels": [
+    "G",
+    "D",
+    "A",
+    "E",
+    "B"
+   ],
+   "midiBase": [
+    43,
+    38,
+    33,
+    28,
+    23
+   ]
+  },
+  "std-6": {
+   "strings": 6,
+   "notes": [
+    0,
+    7,
+    2,
+    9,
+    4,
+    11
+   ],
+   "labels": [
+    "C",
+    "G",
+    "D",
+    "A",
+    "E",
+    "B"
+   ],
+   "midiBase": [
+    48,
+    43,
+    38,
+    33,
+    28,
+    23
+   ]
+  }
+ },
+ "fretMatrix": {
+  "std-4": [
+   [
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 51
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 52
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 53
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 54
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 55
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 56
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 57
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 58
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 59
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 60
+    }
+   ],
+   [
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 51
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 52
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 53
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 54
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 55
+    }
+   ],
+   [
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    }
+   ],
+   [
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 28
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 29
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 30
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 31
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 32
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    }
+   ]
+  ],
+  "dropd-4": [
+   [
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 51
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 52
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 53
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 54
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 55
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 56
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 57
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 58
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 59
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 60
+    }
+   ],
+   [
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 51
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 52
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 53
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 54
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 55
+    }
+   ],
+   [
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    }
+   ],
+   [
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 26
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 27
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 28
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 29
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 30
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 31
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 32
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    }
+   ]
+  ],
+  "eb-4": [
+   [
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 51
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 52
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 53
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 54
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 55
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 56
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 57
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 58
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 59
+    }
+   ],
+   [
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 51
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 52
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 53
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 54
+    }
+   ],
+   [
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 32
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    }
+   ],
+   [
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 27
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 28
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 29
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 30
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 31
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 32
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    }
+   ]
+  ],
+  "dropc-4": [
+   [
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 51
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 52
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 53
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 54
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 55
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 56
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 57
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 58
+    }
+   ],
+   [
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 51
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 52
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 53
+    }
+   ],
+   [
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 31
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 32
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    }
+   ],
+   [
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 24
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 25
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 26
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 27
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 28
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 29
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 30
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 31
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 32
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    }
+   ]
+  ],
+  "bstd-4": [
+   [
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 51
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 52
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 53
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 54
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 55
+    }
+   ],
+   [
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    }
+   ],
+   [
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 28
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 29
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 30
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 31
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 32
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    }
+   ],
+   [
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 23
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 24
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 25
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 26
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 27
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 28
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 29
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 30
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 31
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 32
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    }
+   ]
+  ],
+  "std-5": [
+   [
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 51
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 52
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 53
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 54
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 55
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 56
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 57
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 58
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 59
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 60
+    }
+   ],
+   [
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 51
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 52
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 53
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 54
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 55
+    }
+   ],
+   [
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    }
+   ],
+   [
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 28
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 29
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 30
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 31
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 32
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    }
+   ],
+   [
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 23
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 24
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 25
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 26
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 27
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 28
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 29
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 30
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 31
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 32
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    }
+   ]
+  ],
+  "std-6": [
+   [
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 51
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 52
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 53
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 54
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 55
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 56
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 57
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 58
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 59
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 60
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 61
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 62
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 63
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 64
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 65
+    }
+   ],
+   [
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 51
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 52
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 53
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 54
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 55
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 56
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 57
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 58
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 59
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 60
+    }
+   ],
+   [
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 51
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 52
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 53
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 54
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 55
+    }
+   ],
+   [
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 46
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 47
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 48
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 49
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 50
+    }
+   ],
+   [
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 28
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 29
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 30
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 31
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 32
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 41
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 42
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 43
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 44
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 45
+    }
+   ],
+   [
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 23
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 24
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 25
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 26
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 27
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 28
+    },
+    {
+     "pc": 5,
+     "name": "F",
+     "midi": 29
+    },
+    {
+     "pc": 6,
+     "name": "F#",
+     "midi": 30
+    },
+    {
+     "pc": 7,
+     "name": "G",
+     "midi": 31
+    },
+    {
+     "pc": 8,
+     "name": "G#",
+     "midi": 32
+    },
+    {
+     "pc": 9,
+     "name": "A",
+     "midi": 33
+    },
+    {
+     "pc": 10,
+     "name": "A#",
+     "midi": 34
+    },
+    {
+     "pc": 11,
+     "name": "B",
+     "midi": 35
+    },
+    {
+     "pc": 0,
+     "name": "C",
+     "midi": 36
+    },
+    {
+     "pc": 1,
+     "name": "C#",
+     "midi": 37
+    },
+    {
+     "pc": 2,
+     "name": "D",
+     "midi": 38
+    },
+    {
+     "pc": 3,
+     "name": "D#",
+     "midi": 39
+    },
+    {
+     "pc": 4,
+     "name": "E",
+     "midi": 40
+    }
+   ]
+  ]
+ },
+ "computeDots": {
+  "power5": [
+   {
+    "voicingIndex": 0,
+    "rootStr": 3,
+    "label": "on E",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 3,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 3,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 3,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 2,
+       "fret": 12,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 3,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 2,
+       "fret": 13,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 3,
+       "fret": 0,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 28
+      },
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 35
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 3,
+       "fret": 1,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 29
+      },
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 36
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 3,
+       "fret": 2,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 30
+      },
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 37
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 3,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 31
+      },
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 3,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 32
+      },
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 3,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 3,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 3,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      }
+     ]
+    }
+   },
+   {
+    "voicingIndex": 1,
+    "rootStr": 2,
+    "label": "on A",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 12,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 13,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 2,
+       "fret": 0,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 2,
+       "fret": 1,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      }
+     ]
+    }
+   },
+   {
+    "voicingIndex": 2,
+    "rootStr": 1,
+    "label": "on D",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 48
+      },
+      {
+       "strIdx": 0,
+       "fret": 12,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 55
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 49
+      },
+      {
+       "strIdx": 0,
+       "fret": 13,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 56
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 1,
+       "fret": 0,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 0,
+       "fret": 2,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 1,
+       "fret": 1,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 0,
+       "fret": 3,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 0,
+       "fret": 4,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 0,
+       "fret": 5,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 0,
+       "fret": 6,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 0,
+       "fret": 7,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 0,
+       "fret": 8,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 0,
+       "fret": 9,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 52
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 0,
+       "fret": 10,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 53
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 0,
+       "fret": 11,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 54
+      }
+     ]
+    }
+   }
+  ],
+  "octave": [
+   {
+    "voicingIndex": 0,
+    "rootStr": 3,
+    "label": "on E",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 3,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 3,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 3,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 12,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 3,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 13,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 3,
+       "fret": 0,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 28
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 3,
+       "fret": 1,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 29
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 3,
+       "fret": 2,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 30
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 3,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 31
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 3,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 32
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 3,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 3,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 3,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ]
+    }
+   },
+   {
+    "voicingIndex": 1,
+    "rootStr": 2,
+    "label": "on A",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 0,
+       "fret": 5,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 0,
+       "fret": 6,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 0,
+       "fret": 7,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 0,
+       "fret": 8,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 0,
+       "fret": 9,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 52
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 0,
+       "fret": 10,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 53
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 0,
+       "fret": 11,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 54
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 0,
+       "fret": 12,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 55
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 0,
+       "fret": 13,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 56
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 2,
+       "fret": 0,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 0,
+       "fret": 2,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 2,
+       "fret": 1,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 0,
+       "fret": 3,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 0,
+       "fret": 4,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ]
+    }
+   }
+  ],
+  "power5oct": [
+   {
+    "voicingIndex": 0,
+    "rootStr": 3,
+    "label": "on E",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 3,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 3,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 3,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 2,
+       "fret": 12,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 1,
+       "fret": 12,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 3,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 2,
+       "fret": 13,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 1,
+       "fret": 13,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 3,
+       "fret": 0,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 28
+      },
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 3,
+       "fret": 1,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 29
+      },
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 3,
+       "fret": 2,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 30
+      },
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 3,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 31
+      },
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 3,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 32
+      },
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 3,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 3,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 3,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ]
+    }
+   },
+   {
+    "voicingIndex": 1,
+    "rootStr": 2,
+    "label": "on A",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 0,
+       "fret": 5,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 0,
+       "fret": 6,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 0,
+       "fret": 7,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 0,
+       "fret": 8,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 0,
+       "fret": 9,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 52
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      },
+      {
+       "strIdx": 0,
+       "fret": 10,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 53
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      },
+      {
+       "strIdx": 0,
+       "fret": 11,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 54
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 12,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      },
+      {
+       "strIdx": 0,
+       "fret": 12,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 55
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 13,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      },
+      {
+       "strIdx": 0,
+       "fret": 13,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 56
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 2,
+       "fret": 0,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 0,
+       "fret": 2,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 2,
+       "fret": 1,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 0,
+       "fret": 3,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 0,
+       "fret": 4,
+       "deg": "8",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ]
+    }
+   }
+  ],
+  "major": [
+   {
+    "voicingIndex": 0,
+    "rootStr": 3,
+    "label": "on E",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 3,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 3,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 3,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 3,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 3,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 3,
+       "fret": 13,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 2,
+       "fret": 12,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 3,
+       "fret": 14,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 2,
+       "fret": 13,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 3,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 31
+      },
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 1,
+       "fret": 0,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 3,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 32
+      },
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 1,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 3,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 3,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 3,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      }
+     ]
+    }
+   },
+   {
+    "voicingIndex": 1,
+    "rootStr": 2,
+    "label": "on A",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 0,
+       "fret": 0,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 0,
+       "fret": 1,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 0,
+       "fret": 2,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 0,
+       "fret": 3,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 0,
+       "fret": 4,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 0,
+       "fret": 5,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 0,
+       "fret": 6,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 0,
+       "fret": 7,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      },
+      {
+       "strIdx": 0,
+       "fret": 8,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 2,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      },
+      {
+       "strIdx": 0,
+       "fret": 9,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 52
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 2,
+       "fret": 13,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 1,
+       "fret": 12,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      },
+      {
+       "strIdx": 0,
+       "fret": 10,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 53
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 2,
+       "fret": 14,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 1,
+       "fret": 13,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      },
+      {
+       "strIdx": 0,
+       "fret": 11,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 54
+      }
+     ]
+    }
+   }
+  ],
+  "minor": [
+   {
+    "voicingIndex": 0,
+    "rootStr": 3,
+    "label": "on E",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 3,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 3,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 3,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 3,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 3,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 3,
+       "fret": 13,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 3,
+       "fret": 14,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 2,
+       "fret": 12,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 3,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 31
+      },
+      {
+       "strIdx": 2,
+       "fret": 1,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 1,
+       "fret": 0,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 3,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 32
+      },
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 1,
+       "fret": 1,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 3,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 3,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 3,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      }
+     ]
+    }
+   },
+   {
+    "voicingIndex": 1,
+    "rootStr": 2,
+    "label": "on A",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 1,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 0,
+       "fret": 0,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 0,
+       "fret": 1,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 0,
+       "fret": 2,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 0,
+       "fret": 3,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 0,
+       "fret": 4,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 0,
+       "fret": 5,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 0,
+       "fret": 6,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 0,
+       "fret": 7,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 0,
+       "fret": 8,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 2,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      },
+      {
+       "strIdx": 0,
+       "fret": 9,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 52
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 2,
+       "fret": 13,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      },
+      {
+       "strIdx": 0,
+       "fret": 10,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 53
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 2,
+       "fret": 14,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 1,
+       "fret": 12,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      },
+      {
+       "strIdx": 0,
+       "fret": 11,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 54
+      }
+     ]
+    }
+   }
+  ],
+  "sus2": [
+   {
+    "voicingIndex": 0,
+    "rootStr": 3,
+    "label": "on E",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 3,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 3,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 3,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 3,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 3,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 3,
+       "fret": 13,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 3,
+       "fret": 14,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 3,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 31
+      },
+      {
+       "strIdx": 2,
+       "fret": 0,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 1,
+       "fret": 0,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 3,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 32
+      },
+      {
+       "strIdx": 2,
+       "fret": 1,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 1,
+       "fret": 1,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 3,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 3,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 3,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      }
+     ]
+    }
+   },
+   {
+    "voicingIndex": 1,
+    "rootStr": 2,
+    "label": "on A",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 0,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 0,
+       "fret": 0,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 1,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 0,
+       "fret": 1,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 0,
+       "fret": 2,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 0,
+       "fret": 3,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 0,
+       "fret": 4,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 0,
+       "fret": 5,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 0,
+       "fret": 6,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 0,
+       "fret": 7,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 0,
+       "fret": 8,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 2,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 0,
+       "fret": 9,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 52
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 2,
+       "fret": 13,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      },
+      {
+       "strIdx": 0,
+       "fret": 10,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 53
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 2,
+       "fret": 14,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "2",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      },
+      {
+       "strIdx": 0,
+       "fret": 11,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 54
+      }
+     ]
+    }
+   }
+  ],
+  "sus4": [
+   {
+    "voicingIndex": 0,
+    "rootStr": 3,
+    "label": "on E",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 3,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 3,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 3,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 3,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 3,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 2,
+       "fret": 12,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 3,
+       "fret": 13,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 2,
+       "fret": 13,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 3,
+       "fret": 14,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 2,
+       "fret": 14,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 3,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 31
+      },
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 0,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 3,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 32
+      },
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 1,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 3,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 3,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 3,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      }
+     ]
+    }
+   },
+   {
+    "voicingIndex": 1,
+    "rootStr": 2,
+    "label": "on A",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 0,
+       "fret": 0,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 0,
+       "fret": 1,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 0,
+       "fret": 2,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 0,
+       "fret": 3,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 0,
+       "fret": 4,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 0,
+       "fret": 5,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 0,
+       "fret": 6,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      },
+      {
+       "strIdx": 0,
+       "fret": 7,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      },
+      {
+       "strIdx": 0,
+       "fret": 8,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 2,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 1,
+       "fret": 12,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      },
+      {
+       "strIdx": 0,
+       "fret": 9,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 52
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 2,
+       "fret": 13,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 1,
+       "fret": 13,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      },
+      {
+       "strIdx": 0,
+       "fret": 10,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 53
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 2,
+       "fret": 14,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 1,
+       "fret": 14,
+       "deg": "4",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 52
+      },
+      {
+       "strIdx": 0,
+       "fret": 11,
+       "deg": "5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 54
+      }
+     ]
+    }
+   }
+  ],
+  "aug": [
+   {
+    "voicingIndex": 0,
+    "rootStr": 3,
+    "label": "on E",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 3,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 3,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 3,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 3,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 3,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 3,
+       "fret": 13,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 2,
+       "fret": 12,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 3,
+       "fret": 2,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 30
+      },
+      {
+       "strIdx": 2,
+       "fret": 1,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 1,
+       "fret": 0,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 3,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 31
+      },
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 1,
+       "fret": 1,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 3,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 32
+      },
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 3,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 3,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 3,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ]
+    }
+   },
+   {
+    "voicingIndex": 1,
+    "rootStr": 2,
+    "label": "on A",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 0,
+       "fret": 1,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 0,
+       "fret": 2,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 0,
+       "fret": 3,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 0,
+       "fret": 4,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 0,
+       "fret": 5,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 0,
+       "fret": 6,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 0,
+       "fret": 7,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 0,
+       "fret": 8,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      },
+      {
+       "strIdx": 0,
+       "fret": 9,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 52
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 2,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      },
+      {
+       "strIdx": 0,
+       "fret": 10,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 53
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 2,
+       "fret": 13,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 1,
+       "fret": 12,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      },
+      {
+       "strIdx": 0,
+       "fret": 11,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 54
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 1,
+       "fret": 1,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 0,
+       "fret": 0,
+       "deg": "♯5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ]
+    }
+   }
+  ],
+  "dim": [
+   {
+    "voicingIndex": 0,
+    "rootStr": 3,
+    "label": "on E",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 3,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 3,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 3,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 3,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 3,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 3,
+       "fret": 13,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 3,
+       "fret": 14,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 2,
+       "fret": 12,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 3,
+       "fret": 15,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 2,
+       "fret": 13,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 3,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 32
+      },
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 1,
+       "fret": 0,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 3,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 1,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 3,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 3,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      }
+     ]
+    }
+   },
+   {
+    "voicingIndex": 1,
+    "rootStr": 2,
+    "label": "on A",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 2,
+       "fret": 15,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 48
+      },
+      {
+       "strIdx": 1,
+       "fret": 13,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      },
+      {
+       "strIdx": 0,
+       "fret": 11,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 54
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 0,
+       "fret": 0,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 0,
+       "fret": 1,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 0,
+       "fret": 2,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 0,
+       "fret": 3,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 0,
+       "fret": 4,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 0,
+       "fret": 5,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 0,
+       "fret": 6,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 0,
+       "fret": 7,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 2,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      },
+      {
+       "strIdx": 0,
+       "fret": 8,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 2,
+       "fret": 13,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      },
+      {
+       "strIdx": 0,
+       "fret": 9,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 52
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 2,
+       "fret": 14,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 1,
+       "fret": 12,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      },
+      {
+       "strIdx": 0,
+       "fret": 10,
+       "deg": "♭5",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 53
+      }
+     ]
+    }
+   }
+  ],
+  "dom7": [
+   {
+    "voicingIndex": 0,
+    "rootStr": 3,
+    "label": "on E",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 3,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 3,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 3,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 3,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 3,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 12,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 3,
+       "fret": 1,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 29
+      },
+      {
+       "strIdx": 2,
+       "fret": 0,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 1,
+       "fret": 1,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 3,
+       "fret": 2,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 30
+      },
+      {
+       "strIdx": 2,
+       "fret": 1,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 3,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 31
+      },
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 3,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 32
+      },
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 3,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 3,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 3,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ]
+    }
+   },
+   {
+    "voicingIndex": 1,
+    "rootStr": 2,
+    "label": "on A",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 0,
+       "fret": 3,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 0,
+       "fret": 4,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 0,
+       "fret": 5,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 0,
+       "fret": 6,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 0,
+       "fret": 7,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 0,
+       "fret": 8,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 0,
+       "fret": 9,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 52
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 0,
+       "fret": 10,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 53
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      },
+      {
+       "strIdx": 0,
+       "fret": 11,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 54
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 2,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      },
+      {
+       "strIdx": 0,
+       "fret": 12,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 55
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 2,
+       "fret": 1,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 1,
+       "fret": 0,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 0,
+       "fret": 1,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 1,
+       "fret": 1,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 0,
+       "fret": 2,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ]
+    }
+   }
+  ],
+  "maj7": [
+   {
+    "voicingIndex": 0,
+    "rootStr": 3,
+    "label": "on E",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 3,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 3,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 3,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 3,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 12,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 3,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 13,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 3,
+       "fret": 1,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 29
+      },
+      {
+       "strIdx": 2,
+       "fret": 0,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 3,
+       "fret": 2,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 30
+      },
+      {
+       "strIdx": 2,
+       "fret": 1,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 3,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 31
+      },
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 3,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 32
+      },
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 3,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 3,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 3,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ]
+    }
+   },
+   {
+    "voicingIndex": 1,
+    "rootStr": 2,
+    "label": "on A",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 0,
+       "fret": 4,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 0,
+       "fret": 5,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 0,
+       "fret": 6,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 0,
+       "fret": 7,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 0,
+       "fret": 8,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 0,
+       "fret": 9,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 52
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 0,
+       "fret": 10,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 53
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 0,
+       "fret": 11,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 54
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      },
+      {
+       "strIdx": 0,
+       "fret": 12,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 55
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 2,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      },
+      {
+       "strIdx": 0,
+       "fret": 13,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 56
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 2,
+       "fret": 1,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 1,
+       "fret": 0,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 0,
+       "fret": 2,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 1,
+       "fret": 1,
+       "deg": "3",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 0,
+       "fret": 3,
+       "deg": "7",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ]
+    }
+   }
+  ],
+  "min7": [
+   {
+    "voicingIndex": 0,
+    "rootStr": 3,
+    "label": "on E",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 3,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 3,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 3,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 3,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 3,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 12,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 3,
+       "fret": 13,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 13,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 3,
+       "fret": 2,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 30
+      },
+      {
+       "strIdx": 2,
+       "fret": 0,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 3,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 31
+      },
+      {
+       "strIdx": 2,
+       "fret": 1,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 3,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 32
+      },
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 3,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 33
+      },
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 3,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 34
+      },
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 3,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ]
+    }
+   },
+   {
+    "voicingIndex": 1,
+    "rootStr": 2,
+    "label": "on A",
+    "roots": {
+     "0": [
+      {
+       "strIdx": 2,
+       "fret": 3,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C",
+       "midi": 36
+      },
+      {
+       "strIdx": 1,
+       "fret": 1,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 0,
+       "fret": 3,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      }
+     ],
+     "1": [
+      {
+       "strIdx": 2,
+       "fret": 4,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "C#",
+       "midi": 37
+      },
+      {
+       "strIdx": 1,
+       "fret": 2,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 0,
+       "fret": 4,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      }
+     ],
+     "2": [
+      {
+       "strIdx": 2,
+       "fret": 5,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 1,
+       "fret": 3,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 0,
+       "fret": 5,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      }
+     ],
+     "3": [
+      {
+       "strIdx": 2,
+       "fret": 6,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "D#",
+       "midi": 39
+      },
+      {
+       "strIdx": 1,
+       "fret": 4,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 0,
+       "fret": 6,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      }
+     ],
+     "4": [
+      {
+       "strIdx": 2,
+       "fret": 7,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "E",
+       "midi": 40
+      },
+      {
+       "strIdx": 1,
+       "fret": 5,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 0,
+       "fret": 7,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 50
+      }
+     ],
+     "5": [
+      {
+       "strIdx": 2,
+       "fret": 8,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F",
+       "midi": 41
+      },
+      {
+       "strIdx": 1,
+       "fret": 6,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 0,
+       "fret": 8,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "D#",
+       "midi": 51
+      }
+     ],
+     "6": [
+      {
+       "strIdx": 2,
+       "fret": 9,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "F#",
+       "midi": 42
+      },
+      {
+       "strIdx": 1,
+       "fret": 7,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 0,
+       "fret": 9,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "E",
+       "midi": 52
+      }
+     ],
+     "7": [
+      {
+       "strIdx": 2,
+       "fret": 10,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G",
+       "midi": 43
+      },
+      {
+       "strIdx": 1,
+       "fret": 8,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 0,
+       "fret": 10,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "F",
+       "midi": 53
+      }
+     ],
+     "8": [
+      {
+       "strIdx": 2,
+       "fret": 11,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "G#",
+       "midi": 44
+      },
+      {
+       "strIdx": 1,
+       "fret": 9,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "B",
+       "midi": 47
+      },
+      {
+       "strIdx": 0,
+       "fret": 11,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "F#",
+       "midi": 54
+      }
+     ],
+     "9": [
+      {
+       "strIdx": 2,
+       "fret": 12,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A",
+       "midi": 45
+      },
+      {
+       "strIdx": 1,
+       "fret": 10,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "C",
+       "midi": 48
+      },
+      {
+       "strIdx": 0,
+       "fret": 12,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "G",
+       "midi": 55
+      }
+     ],
+     "10": [
+      {
+       "strIdx": 2,
+       "fret": 13,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "A#",
+       "midi": 46
+      },
+      {
+       "strIdx": 1,
+       "fret": 11,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "C#",
+       "midi": 49
+      },
+      {
+       "strIdx": 0,
+       "fret": 13,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "G#",
+       "midi": 56
+      }
+     ],
+     "11": [
+      {
+       "strIdx": 2,
+       "fret": 2,
+       "deg": "R",
+       "isRoot": true,
+       "noteName": "B",
+       "midi": 35
+      },
+      {
+       "strIdx": 1,
+       "fret": 0,
+       "deg": "♭3",
+       "isRoot": false,
+       "noteName": "D",
+       "midi": 38
+      },
+      {
+       "strIdx": 0,
+       "fret": 2,
+       "deg": "♭7",
+       "isRoot": false,
+       "noteName": "A",
+       "midi": 45
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "chordOpen": [
+  7,
+  2,
+  9,
+  4
+ ],
+ "chordMidi": [
+  43,
+  38,
+  33,
+  28
+ ]
+}
