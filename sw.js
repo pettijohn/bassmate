@@ -2,7 +2,8 @@
    SERVICE WORKER — cache-first, offline-ready, aggiornamento controllato.
    La pagina decide quando attivare la nuova versione (SKIP_WAITING),
    così l'utente non resta su una versione vecchia senza saperlo.
-   Bump CACHE_NAME a ogni release per invalidare la cache.
+   Il nome cache è derivato dall'hash del contenuto a ogni build
+   (scripts/build.mjs): ogni cambio invalida la cache da solo.
    ========================================================================= */
 const CACHE_NAME = 'bassmate-v2-11';
 

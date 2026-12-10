@@ -4,9 +4,11 @@
  *   No bundling: the output module graph mirrors the source graph, exactly
  *   like the pre-refactor static site.
  * - Copies HTML, CSS, assets, manifest, robots, sitemap as-is.
- * - Bumps the service worker cache version so clients pick up the new build.
+ * - Derives the service worker cache name from a hash of the built content,
+ *   so every rebuild that changes any file invalidates clients' caches.
  */
 import { build } from 'esbuild';
+import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile, stat, mkdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -64,13 +66,21 @@ for (const d of copyDirs) {
   }
 }
 
-// 4. Service worker: copy with a bumped cache version.
+// 4. Service worker: copy with a content-derived cache name. The hash covers
+//    every built file except sw.js itself, so identical content reuses the
+//    same cache and any change invalidates the old one automatically.
 const swSrc = await readFile(path.join(root, 'sw.js'), 'utf8');
-const bumped = swSrc.replace(
-  /CACHE_NAME = 'bassmate-v2-(\d+)'/,
-  (_, n) => `CACHE_NAME = 'bassmate-v2-${+n + 1}'`,
-);
-await writeFile(path.join(outDir, 'sw.js'), bumped);
+const contentHash = createHash('sha256');
+for (const f of (await walk(outDir)).sort()) {
+  if (f === path.join(outDir, 'sw.js')) continue;
+  contentHash.update(path.relative(outDir, f));
+  contentHash.update('\0');
+  contentHash.update(await readFile(f));
+}
+const cacheName = `bassmate-v2-${contentHash.digest('hex').slice(0, 12)}`;
+const versioned = swSrc.replace(/CACHE_NAME = '[^']+'/u, `CACHE_NAME = '${cacheName}'`);
+if (versioned === swSrc) throw new Error('CACHE_NAME replacement failed: pattern not found in sw.js');
+await writeFile(path.join(outDir, 'sw.js'), versioned);
 
 // 5. Report.
 const distFiles = await walk(outDir);
