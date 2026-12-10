@@ -76,16 +76,34 @@ describe('deriveVoicings invariants', () => {
     );
   });
 
-  it('voicings are compact: fret span ≤ 4 within a 4-fret window', () => {
+  it('voicings are compact: fret span ≤ 4 (SVG window adapts); pitch span ≤ 26 whenever any compact form exists', () => {
     for (const key of tuningKeys) {
       const tn = TUNINGS[key] as any;
       for (const ct of CHORD_TYPES) {
-        for (const v of deriveVoicings(tn, ct)) {
+        const vs = deriveVoicings(tn, ct);
+        const spans = vs.map(v => {
+          const midis = v.dots.map(d => d.midi);
+          return Math.max(...midis) - Math.min(...midis);
+        });
+        for (const v of vs) {
           const frets = v.dots.map(d => d.fret);
           expect(Math.max(...frets) - Math.min(...frets)).toBeLessThanOrEqual(4);
         }
+        // Invariante del fallback: o tutte le forme sono compatte (≤26 st),
+        // o nessuna lo è (accordature a quinte: non esiste forma compatta).
+        const anyCompact = spans.some(s => s <= 26);
+        const allCompact = spans.every(s => s <= 26);
+        expect(anyCompact).toBe(allCompact);
       }
     }
+  });
+
+  it('prefers compact shapes on fifth-tunings (nstd-6 power5 root C is C2+G2, not C2+G4)', () => {
+    const tn = TUNINGS['nstd-6'] as any;
+    const ct = CHORD_TYPES.find(c => c.id === 'power5')!;
+    const [first] = deriveVoicings(tn, ct);
+    const midis = first.dots.map(d => d.midi);
+    expect(Math.max(...midis) - Math.min(...midis)).toBeLessThanOrEqual(12);
   });
 
   it('labels use the tuning labels of the root string', () => {

@@ -5,7 +5,6 @@
    Studio) e supportano 4/5/6 corde.
    ========================================================================= */
 import { state, set } from '../core/state.js';
-import { t } from '../core/i18n.js';
 import { TUNINGS } from '../core/theory.js';
 import { CHORD_NOTES, CHORD_TYPES, chordVoicings, chordField } from '../core/chords.js';
 import type { Tuning, DerivedVoicing } from '../core/types.js';
@@ -152,7 +151,7 @@ function buildSVG(v: DerivedVoicing, tuning: Tuning) {
   const X0 = 15, X1 = 78;
   const sx = (i: number) => n === 1 ? (X0 + X1) / 2 : X0 + (i * (X1 - X0)) / (n - 1);
   const sw = (i: number) => 3.5 - (i * 2.3) / Math.max(n - 1, 1);
-  const NUT_Y = 32, FH = 20, NF = 4;
+  const NUT_Y = 32, FH = 20;
   const dots = v.dots;
   const fretted = dots.filter(d => d.fret > 0);
   const opened = dots.filter(d => d.fret === 0);
@@ -160,10 +159,12 @@ function buildSVG(v: DerivedVoicing, tuning: Tuning) {
   const minF = aFrets.length ? Math.min(...aFrets) : 1;
   const maxF = aFrets.length ? Math.max(...aFrets) : 1;
   let sf = minF;
-  if (maxF - sf >= NF) sf = maxF - NF + 1;
+  // Finestra adattativa: sempre ≥ 4 tasti, ma abbastanza alta da contenere
+  // tutto lo span del voicing (nessun dot viene tagliato).
+  const NF = Math.max(4, maxF - sf + 1);
   const showNut = sf === 1;
 
-  let s = `<svg viewBox="-22 0 120 138" xmlns="http://www.w3.org/2000/svg">`;
+  let s = `<svg viewBox="-22 0 120 ${32 + NF * FH + 6}" xmlns="http://www.w3.org/2000/svg">`;
   for (let si = 0; si < n; si++)
     s += `<line x1="${sx(si)}" y1="${NUT_Y}" x2="${sx(si)}" y2="${NUT_Y + NF * FH}" class="cd-str" stroke-width="${sw(si).toFixed(2)}"/>`;
   for (let f = 0; f <= NF; f++) {

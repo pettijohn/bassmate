@@ -10,11 +10,19 @@ import type { Tuning, ChordSpec, ChordDot, DerivedVoicing } from './types.js';
 
 export const CHORD_NOTES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 
-/** Compattezza: span massimo in tasti tra il tasto più alto e quello più basso. */
+/** Compattezza: span massimo in tasti tra il tasto più alto e quello più
+    basso. 4 è il massimo delle forme classiche (es. dim su quartine: 0,-2,-4);
+    il diagramma SVG adatta la propria finestra a questo span. */
 const MAX_FRET_SPAN = 4;
 /** Radice cercata fino a questo tasto (le root gravi su corde basse). */
 const MAX_ROOT_FRET = 12;
-/** Tetto absolute dei tasti (come il vecchio computeDots). */
+/** Compattezza preferita in altezza: voicing con span ≤ questo valore in
+    semitoni wins quando esistono (es. nstd-6 power5: C2+G2 invece di
+    C2+G4). Se per una coppia (accordatura, tipo) NON esiste alcuna forma
+    sotto il tetto — inevitabile sulle accordature a quinte — si usa la
+    migliore disponibile: la derivazione non deve mai restare vuota. */
+const MAX_PITCH_SPAN = 26;
+/** Tetto absolute dei tasti per un singolo dot. */
 const MAX_FRET = 15;
 /** Voicing restituiti per specie (come il vecchio library: 2–3 per tipo). */
 const VOICING_LIMIT = 3;
@@ -95,9 +103,10 @@ export const CHORD_TYPES: ChordSpec[] = [
  * intervalli della specie) che includono la radice e stanno sopra di essa in
  * pitch (indici più alti = più acute, convenzione low→high), per ogni tasto
  * radice 0..MAX_ROOT_FRET: assegna gli intervalli alle corde del sottoinsieme
- * in ordine di pitch; il tasto di ogni intervallo è la prima posizione ≤ MAX_FRET che
- * realizza il pitch class richiesto su quella corda. Mantiene solo le forme
- * compatte (span ≤ MAX_FRET_SPAN, tasti 0..MAX_FRET) e deduplica per
+ * in ordine di pitch; il tasto di ogni intervallo è la posizione ≤ MAX_FRET
+ * più vicina al tasto della root (le forme compatte vivono attorno alla root).
+ * Mantiene solo le forme compatte (span ≤ MAX_FRET_SPAN e span in semitoni
+ * ≤ MAX_PITCH_SPAN, tasti 0..MAX_FRET) e deduplica per
  * (corda radice, forma relativa), preferendo il tasto radice più basso.
  *
  * Ritorna fino a VOICING_LIMIT voicing etichettati "on <corda>", ordinati per
@@ -107,7 +116,7 @@ export const CHORD_TYPES: ChordSpec[] = [
 export function deriveVoicings(tuning: Tuning, spec: ChordSpec, limit = VOICING_LIMIT): DerivedVoicing[] {
   const n = tuning.strings;
   const m = spec.intervals.length;
-  const found: { score: number; voicing: DerivedVoicing }[] = [];
+  const found: { score: number; pitchSpan: number; voicing: DerivedVoicing }[] = [];
   const seen = new Set<string>();
 
   for (let rootStr = 0; rootStr + m - 1 < n; rootStr++) {
@@ -141,21 +150,30 @@ export function deriveVoicings(tuning: Tuning, spec: ChordSpec, limit = VOICING_
         // la root è il primo intervallo sulla prima corda del sottoinsieme
         if (dots[0].strIdx !== rootStr) continue;
         const frets = dots.map(d => d.fret);
-        if (Math.max(...frets) - Math.min(...frets) > MAX_FRET_SPAN) continue;
+        const fretSpan = Math.max(...frets) - Math.min(...frets);
+        if (fretSpan > MAX_FRET_SPAN) continue;
+        // compattezza in altezza: le forme vicine al manico vincono gli
+        // equilibri (es. su nstd-6 preferisce C2+G2 a C2+G4)
+        const midis = dots.map(d => tuning.midiBase[d.strIdx] + d.fret);
+        const pitchSpan = Math.max(...midis) - Math.min(...midis);
         // dedup per (corda radice, forma relativa): il tasto radice più basso wins
         const shape = dots.map(d => `${d.strIdx - rootStr}:${d.fret - rootFret}`).join(',');
         const key = `${rootStr}|${shape}`;
         if (seen.has(key)) continue;
         seen.add(key);
-        const score = rootStr * 10000 + rootFret * 100 + (Math.max(...frets) - Math.min(...frets));
-        found.push({ score, voicing: complete(voicingFrom(dots, tuning.labels[rootStr]), tuning) });
+        const score = rootStr * 1000000 + rootFret * 10000 + fretSpan * 100 + pitchSpan;
+        found.push({ score, pitchSpan, voicing: complete(voicingFrom(dots, tuning.labels[rootStr]), tuning) });
       }
     }
   }
 
-  found.sort((a, b) => a.score - b.score);
+  // Preferisci le forme compatte in altezza; se nessuna esiste sotto il
+  // tetto (accordature a quinte), ripiega sulle migliori disponibili.
+  const compact = found.filter(f => f.pitchSpan <= MAX_PITCH_SPAN);
+  const pool = compact.length > 0 ? compact : found;
+  pool.sort((a, b) => a.score - b.score);
   const out: DerivedVoicing[] = [];
-  for (const f of found) {
+  for (const f of pool) {
     if (out.length >= limit) break;
     out.push(f.voicing);
   }
