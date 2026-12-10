@@ -33,10 +33,16 @@ if (process.argv.includes('--check')) {
   // intentionally differ after step 5 (exact reversal). Drift checking covers
   // the behaviorally-neutral parts: chord math and chord data.
   const pick = (s) => {
-    try { return JSON.stringify({ computeDots: JSON.parse(s).computeDots, chordOpen: JSON.parse(s).chordOpen, chordMidi: JSON.parse(s).chordMidi }); }
-    catch { return null; }
+    try {
+      const j = JSON.parse(s);
+      return JSON.stringify({ computeDots: j.computeDots, chordOpen: j.chordOpen, chordMidi: j.chordMidi });
+    } catch { return undefined; }
   };
   const a = pick(existing), b = pick(fresh);
+  if (a === undefined || b === undefined) {
+    console.error('BASELINE DRIFT: fixture or generated output failed to parse');
+    process.exit(1);
+  }
   if (a === b) {
     console.log('chord baseline unchanged: computeDots/chord data match the step-4 fixture');
   } else {

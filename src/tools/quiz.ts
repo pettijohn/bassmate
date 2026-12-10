@@ -304,7 +304,9 @@ function renderBoard(board) {
     for (let f = 0; f <= mf; f++) {
       const c = document.createElement('div');
       c.className = 'fb-cell' + (f === 0 ? ' fb-open-col' : '');
-      const m = board.marks.find(x => x.si === s && x.fret === f);
+      // Il mark target ('?') vince su un eventuale q-dim sulla stessa posizione.
+      const at = board.marks.filter(x => x.si === s && x.fret === f);
+      const m = at.find(x => x.cls === 'q-target') ?? at[0];
       if (m) {
         const d = document.createElement('div');
         d.className = 'dot ' + m.cls;
