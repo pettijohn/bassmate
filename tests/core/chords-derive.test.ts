@@ -157,6 +157,57 @@ describe('chordVoicings root transposition', () => {
     expect(chordVoicings('nope-4', ct, 0)).toEqual([]);
   });
 
+  it('uses the complete CAGED cycle for C major on standard guitar', () => {
+    const major = CHORD_TYPES.find(c => c.id === 'major')!;
+    const vs = chordVoicings('gtr-6', major, 0);
+    const fingering = (v: typeof vs[number]) => {
+      const frets = Array<number | 'x'>(6).fill('x');
+      for (const d of v.dots) frets[d.strIdx] = d.fret;
+      return frets.join(' ');
+    };
+
+    expect(vs.map(v => v.shapeName)).toEqual([
+      'C shape', 'A shape', 'G shape', 'E shape', 'D shape', 'C shape',
+    ]);
+    expect(vs.map(fingering)).toEqual([
+      'x 3 2 0 1 0',
+      'x 3 5 5 5 3',
+      '8 7 5 5 5 8',
+      '8 10 10 9 8 8',
+      'x x 10 12 13 12',
+      'x 15 14 12 13 12',
+    ]);
+    expect(vs[0].barres).toEqual([]); // open C uses three fretting fingers
+    expect(vs[3].barres).toContainEqual({ fret: 8, fromStr: 0, toStr: 5 });
+  });
+
+  it('uses named human templates for every standard-guitar chord family', () => {
+    const tn = TUNINGS['gtr-6'] as any;
+    for (const ct of CHORD_TYPES) {
+      const vs = chordVoicings('gtr-6', ct, 0);
+      expect(vs.length, ct.id).toBeGreaterThan(0);
+      expect(vs.length, ct.id).toBeLessThanOrEqual(6);
+      for (const v of vs) {
+        expect(v.shapeName, ct.id).toBeTruthy();
+        expect(v.barres, ct.id).toBeDefined();
+        const degreePitch: Record<string, number> = {
+          R: 0, '2': 2, '♭3': 3, '3': 4, '4': 5,
+          '♭5': 6, '5': 7, '♯5': 8, '♭7': 10, '7': 11, '8': 0,
+        };
+        const allowed = new Set(ct.intervals.map(interval => interval % 12));
+        // Seventh-chord specs are shell voicings for bass; guitar grips also
+        // include their conventional perfect fifth.
+        if (ct.id === 'dom7' || ct.id === 'maj7' || ct.id === 'min7') allowed.add(7);
+        for (const d of v.dots) {
+          expect(degreePitch[d.deg], `${ct.id}: ${d.deg}`).toBeDefined();
+          expect(allowed.has(degreePitch[d.deg]), `${ct.id}: ${d.deg}`).toBe(true);
+          const pitchClass = (tn.notes[d.strIdx] + d.fret) % 12;
+          expect(pitchClass).toBe(degreePitch[d.deg]);
+        }
+      }
+    }
+  });
+
   it('regression: viola-4 C major derives C3–G3–E4 (strings 0/1/2, frets 0/0/2, open root)', () => {
     const major = CHORD_TYPES.find(c => c.id === 'major')!;
     const vs = chordVoicings('viola-4', major, 0);

@@ -136,7 +136,7 @@ export function renderChords() {
       };
       addText('card-name', `${rootName}${ct.symbol}`);
       addText('card-type', chordField(ct, 'name', state.lang));
-      addText('card-pos', `${t('ch_on')} ${v.rootLabel}`);
+      addText('card-pos', v.shapeName ? `${t('ch_on')} ${v.rootLabel} · ${v.shapeName}` : `${t('ch_on')} ${v.rootLabel}`);
       const diagram = document.createElement('div');
       diagram.className = 'card-svg';
       const svg = new DOMParser().parseFromString(buildSVG(v, tuning), 'image/svg+xml');
@@ -195,29 +195,31 @@ export function buildSVG(v: DerivedVoicing, tuning: Tuning) {
     if (played.has(si)) continue;
     s += `<text class="cd-mute" x="${sx(si)}" y="${NUT_Y - 8}" dy="3.5" text-anchor="middle" font-size="10">×</text>`;
   }
-  // Barre: run di ≥2 corde contigue allo stesso tasto positivo. Non si
-  // pontificano gap né corde vuote (le run nascono solo da dot fretted
-  // contigui sullo stesso tasto > 0).
-  const byFret = new Map<number, number[]>();
-  for (const d of fretted) {
-    if (!byFret.has(d.fret)) byFret.set(d.fret, []);
-    byFret.get(d.fret)!.push(d.strIdx);
-  }
-  for (const [fret, strs] of byFret) {
-    strs.sort((a, b) => a - b);
-    let start = 0;
-    for (let i = 1; i <= strs.length; i++) {
-      if (i < strs.length && strs[i] === strs[i - 1] + 1) continue;
-      if (i - start >= 2) {
-        const row = fret - sf;
-        if (row >= 0 && row < NF) {
-          const y = NUT_Y + row * FH + FH / 2;
-          const x1 = sx(strs[start]), x2 = sx(strs[i - 1]);
-          s += `<rect class="cd-barre" x="${x1 - 10}" y="${y - 10}" width="${x2 - x1 + 20}" height="20" rx="10"/>`;
-        }
-      }
-      start = i;
+  // Instrument templates can provide the actual fingering barres. Generic
+  // voicings retain the old same-fret inference as a fallback.
+  const barres = v.barres !== undefined ? v.barres : [];
+  if (v.barres === undefined) {
+    const byFret = new Map<number, number[]>();
+    for (const d of fretted) {
+      if (!byFret.has(d.fret)) byFret.set(d.fret, []);
+      byFret.get(d.fret)!.push(d.strIdx);
     }
+    for (const [fret, strs] of byFret) {
+      strs.sort((a, b) => a - b);
+      let start = 0;
+      for (let i = 1; i <= strs.length; i++) {
+        if (i < strs.length && strs[i] === strs[i - 1] + 1) continue;
+        if (i - start >= 2) barres.push({ fret, fromStr: strs[start], toStr: strs[i - 1] });
+        start = i;
+      }
+    }
+  }
+  for (const barre of barres) {
+    const row = barre.fret - sf;
+    if (row < 0 || row >= NF) continue;
+    const y = NUT_Y + row * FH + FH / 2;
+    const x1 = sx(barre.fromStr), x2 = sx(barre.toStr);
+    s += `<rect class="cd-barre" x="${x1 - 10}" y="${y - 10}" width="${x2 - x1 + 20}" height="20" rx="10"/>`;
   }
   for (const d of fretted) {
     const row = d.fret - sf;

@@ -1,12 +1,11 @@
 /* =========================================================================
-   CHORDS — libreria accordi per basso, tuning-driven.
-   Ogni tipo di accordo è definito per contenuto intervallare (semitoni dalla
-   root). I voicing NON sono più hard-coded: deriveVoicings() li deriva dalla
-   accordatura attiva (TUNINGS, ordine low→high) enumerando le forme compatte
-   sul manico. chordVoicings() le trasporta sulla root richiesta.
+   CHORDS — libreria accordi tuning-driven.
+   Standard guitar uses curated human fingering templates. Other tunings use
+   deriveVoicings(), which enumerates compact interval shapes from the active
+   tuning (TUNINGS, low→high). chordVoicings() selects the correct strategy.
    ========================================================================= */
 import { TUNINGS } from './theory.js';
-import type { Tuning, ChordSpec, ChordDot, DerivedVoicing } from './types.js';
+import type { Tuning, ChordSpec, ChordDot, ChordBarre, DerivedVoicing } from './types.js';
 
 export const CHORD_NOTES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 
@@ -93,6 +92,150 @@ export const CHORD_TYPES: ChordSpec[] = [
     genres:['funk','jazz'],
     intervals:[0, 3, 10], degrees:['R','♭3','♭7'] },
 ];
+
+/* ---------- Human guitar shapes ---------- */
+
+interface GuitarShapeTemplate {
+  name: string;
+  rootString: number;
+  /** Fret offsets from the primary root fret; null means a muted string. */
+  frets: (number | null)[];
+  /** Degree labels parallel to frets; null means a muted string. */
+  degrees: (string | null)[];
+  barres?: { fretOffset: number; fromStr: number; toStr: number }[];
+}
+
+const shape = (
+  name: string,
+  rootString: number,
+  frets: (number | null)[],
+  degrees: (string | null)[],
+  barres: GuitarShapeTemplate['barres'] = [],
+): GuitarShapeTemplate => ({ name, rootString, frets, degrees, barres });
+
+/**
+ * Standard-guitar vocabulary. These are recognizable open and movable grips,
+ * not arbitrary selections of chord tones. Major contains the complete CAGED
+ * cycle; the other families use their common open/barre or compact forms.
+ */
+const GUITAR_SHAPES: Record<string, GuitarShapeTemplate[]> = {
+  power5: [
+    shape('E-string power shape', 0, [0, 2, null, null, null, null], ['R', '5', null, null, null, null]),
+    shape('A-string power shape', 1, [null, 0, 2, null, null, null], [null, 'R', '5', null, null, null]),
+    shape('D-string power shape', 2, [null, null, 0, 2, null, null], [null, null, 'R', '5', null, null]),
+  ],
+  octave: [
+    shape('E-string octave shape', 0, [0, null, 2, null, null, null], ['R', null, '8', null, null, null]),
+    shape('A-string octave shape', 1, [null, 0, null, 2, null, null], [null, 'R', null, '8', null, null]),
+    shape('D-string octave shape', 2, [null, null, 0, null, 3, null], [null, null, 'R', null, '8', null]),
+  ],
+  power5oct: [
+    shape('E-string power shape', 0, [0, 2, 2, null, null, null], ['R', '5', '8', null, null, null]),
+    shape('A-string power shape', 1, [null, 0, 2, 2, null, null], [null, 'R', '5', '8', null, null]),
+    shape('D-string power shape', 2, [null, null, 0, 2, 3, null], [null, null, 'R', '5', '8', null]),
+  ],
+  major: [
+    shape('C shape', 1, [null, 0, -1, -3, -2, -3], [null, 'R', '3', '5', 'R', '3'], [{ fretOffset: -3, fromStr: 3, toStr: 5 }]),
+    shape('A shape', 1, [null, 0, 2, 2, 2, 0], [null, 'R', '5', 'R', '3', '5'], [
+      { fretOffset: 0, fromStr: 1, toStr: 5 },
+      { fretOffset: 2, fromStr: 2, toStr: 4 },
+    ]),
+    shape('G shape', 0, [0, -1, -3, -3, -3, 0], ['R', '3', '5', 'R', '3', 'R'], [{ fretOffset: -3, fromStr: 2, toStr: 4 }]),
+    shape('E shape', 0, [0, 2, 2, 1, 0, 0], ['R', '5', 'R', '3', '5', 'R'], [{ fretOffset: 0, fromStr: 0, toStr: 5 }]),
+    shape('D shape', 2, [null, null, 0, 2, 3, 2], [null, null, 'R', '5', 'R', '3'], [{ fretOffset: 2, fromStr: 3, toStr: 5 }]),
+  ],
+  minor: [
+    shape('E minor shape', 0, [0, 2, 2, 0, 0, 0], ['R', '5', 'R', '♭3', '5', 'R'], [{ fretOffset: 0, fromStr: 0, toStr: 5 }]),
+    shape('A minor shape', 1, [null, 0, 2, 2, 1, 0], [null, 'R', '5', 'R', '♭3', '5'], [{ fretOffset: 0, fromStr: 1, toStr: 5 }]),
+    shape('D minor shape', 2, [null, null, 0, 2, 3, 1], [null, null, 'R', '5', 'R', '♭3']),
+  ],
+  sus2: [
+    shape('E sus2 shape', 0, [0, 2, 4, 4, 0, 0], ['R', '5', '2', '5', '5', 'R'], [{ fretOffset: 0, fromStr: 0, toStr: 5 }]),
+    shape('A sus2 shape', 1, [null, 0, 2, 2, 0, 0], [null, 'R', '5', 'R', '2', '5'], [{ fretOffset: 0, fromStr: 1, toStr: 5 }]),
+    shape('D sus2 shape', 2, [null, null, 0, 2, 3, 0], [null, null, 'R', '5', 'R', '2']),
+  ],
+  sus4: [
+    shape('E sus4 shape', 0, [0, 2, 2, 2, 0, 0], ['R', '5', 'R', '4', '5', 'R'], [{ fretOffset: 0, fromStr: 0, toStr: 5 }]),
+    shape('A sus4 shape', 1, [null, 0, 2, 2, 3, 0], [null, 'R', '5', 'R', '4', '5'], [{ fretOffset: 0, fromStr: 1, toStr: 5 }]),
+    shape('D sus4 shape', 2, [null, null, 0, 2, 3, 3], [null, null, 'R', '5', 'R', '4'], [{ fretOffset: 3, fromStr: 4, toStr: 5 }]),
+  ],
+  aug: [
+    shape('E augmented shape', 0, [0, 3, 2, 1, 1, 0], ['R', '♯5', 'R', '3', '♯5', 'R'], [{ fretOffset: 0, fromStr: 0, toStr: 5 }]),
+    shape('A augmented shape', 1, [null, 0, 3, 2, 2, 1], [null, 'R', '♯5', 'R', '3', '♯5']),
+  ],
+  dim: [
+    shape('E diminished shape', 0, [0, 1, 2, 0, null, null], ['R', '♭5', 'R', '♭3', null, null], [{ fretOffset: 0, fromStr: 0, toStr: 3 }]),
+    shape('A diminished shape', 1, [null, 0, 1, 2, 1, null], [null, 'R', '♭5', 'R', '♭3', null]),
+  ],
+  dom7: [
+    shape('E7 shape', 0, [0, 2, 0, 1, 0, 0], ['R', '5', '♭7', '3', '5', 'R'], [{ fretOffset: 0, fromStr: 0, toStr: 5 }]),
+    shape('A7 shape', 1, [null, 0, 2, 0, 2, 0], [null, 'R', '5', '♭7', '3', '5'], [{ fretOffset: 0, fromStr: 1, toStr: 5 }]),
+    shape('D7 shape', 2, [null, null, 0, 2, 1, 2], [null, null, 'R', '5', '♭7', '3']),
+  ],
+  maj7: [
+    shape('Emaj7 shape', 0, [0, 2, 1, 1, 0, 0], ['R', '5', '7', '3', '5', 'R'], [{ fretOffset: 0, fromStr: 0, toStr: 5 }]),
+    shape('Amaj7 shape', 1, [null, 0, 2, 1, 2, 0], [null, 'R', '5', '7', '3', '5'], [{ fretOffset: 0, fromStr: 1, toStr: 5 }]),
+    shape('Dmaj7 shape', 2, [null, null, 0, 2, 2, 2], [null, null, 'R', '5', '7', '3'], [{ fretOffset: 2, fromStr: 3, toStr: 5 }]),
+  ],
+  min7: [
+    shape('Em7 shape', 0, [0, 2, 0, 0, 0, 0], ['R', '5', '♭7', '♭3', '5', 'R'], [{ fretOffset: 0, fromStr: 0, toStr: 5 }]),
+    shape('Am7 shape', 1, [null, 0, 2, 0, 1, 0], [null, 'R', '5', '♭7', '♭3', '5'], [{ fretOffset: 0, fromStr: 1, toStr: 5 }]),
+    shape('Dm7 shape', 2, [null, null, 0, 2, 1, 1], [null, null, 'R', '5', '♭7', '♭3'], [{ fretOffset: 1, fromStr: 4, toStr: 5 }]),
+  ],
+};
+
+const GUITAR_VOICING_LIMIT = 6;
+
+function guitarVoicings(tuning: Tuning, spec: ChordSpec, rootPc: number): DerivedVoicing[] {
+  const templates = GUITAR_SHAPES[spec.id] || [];
+  const found: { position: number; order: number; voicing: DerivedVoicing }[] = [];
+  const seen = new Set<string>();
+
+  templates.forEach((template, order) => {
+    for (let rootFret = 0; rootFret <= MAX_FRET; rootFret++) {
+      if ((tuning.notes[template.rootString] + rootFret) % 12 !== rootPc) continue;
+      const dots: ChordDot[] = [];
+      let valid = true;
+      for (let strIdx = 0; strIdx < tuning.strings; strIdx++) {
+        const offset = template.frets[strIdx];
+        const deg = template.degrees[strIdx];
+        if (offset === null || deg === null) continue;
+        const fret = rootFret + offset;
+        if (fret < 0 || fret > MAX_FRET) { valid = false; break; }
+        dots.push({
+          strIdx,
+          fret,
+          deg,
+          isRoot: deg === 'R',
+          noteName: CHORD_NOTES[(tuning.notes[strIdx] + fret) % 12],
+          midi: tuning.midiBase[strIdx] + fret,
+        });
+      }
+      if (!valid || dots.length === 0) continue;
+      const key = dots.map(d => `${d.strIdx}:${d.fret}`).join(',');
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const barres: ChordBarre[] = (template.barres || [])
+        .map(b => ({ fret: rootFret + b.fretOffset, fromStr: b.fromStr, toStr: b.toStr }))
+        .filter(b => b.fret > 0 && b.fret <= MAX_FRET);
+      found.push({
+        position: Math.min(...dots.map(d => d.fret)),
+        order,
+        voicing: {
+          rootLabel: tuning.labels[template.rootString],
+          shapeName: template.name,
+          barres,
+          dots,
+        },
+      });
+    }
+  });
+
+  return found
+    .sort((a, b) => a.position - b.position || a.order - b.order)
+    .slice(0, GUITAR_VOICING_LIMIT)
+    .map(item => item.voicing);
+}
 
 /* ---------- Derivazione dei voicing ---------- */
 
@@ -224,7 +367,7 @@ function voicingFrom(dots: ChordDot[], rootLabel: string): DerivedVoicing {
 /** Completa note/midi risolvendo i dati mancanti rispetto alla tuning. */
 function complete(v: DerivedVoicing, tuning: Tuning): DerivedVoicing {
   return {
-    rootLabel: v.rootLabel,
+    ...v,
     dots: v.dots.map(d => ({
       ...d,
       noteName: CHORD_NOTES[(tuning.notes[d.strIdx] + d.fret) % 12],
@@ -241,6 +384,7 @@ function complete(v: DerivedVoicing, tuning: Tuning): DerivedVoicing {
 export function chordVoicings(tuningKey: string, spec: ChordSpec, rootPc: number): DerivedVoicing[] {
   const tuning = (TUNINGS as Record<string, Tuning>)[tuningKey];
   if (!tuning) return [];
+  if (tuningKey === 'gtr-6') return guitarVoicings(tuning, spec, rootPc);
   return deriveVoicings(tuning, spec)
     .map(v => transpose(v, tuning, rootPc))
     .filter((v): v is DerivedVoicing => v !== null);
@@ -262,7 +406,11 @@ function transpose(v: DerivedVoicing, tuning: Tuning, rootPc: number): DerivedVo
     };
   });
   if (dots.some(d => d.fret < 0 || d.fret > MAX_FRET)) return null;
-  return { rootLabel: v.rootLabel, dots };
+  return {
+    ...v,
+    barres: v.barres?.map(b => ({ ...b, fret: b.fret + shift })),
+    dots,
+  };
 }
 
 export function chordField(type: ChordSpec, field: 'name' | 'desc', lang: string): string {

@@ -41,8 +41,20 @@ export interface ChordDot {
   midi: number;
 }
 
-/** A derived voicing: dots + the root string's label (UI prefixes it, e.g. "on C"). */
+/** A barre drawn across a continuous range of strings. */
+export interface ChordBarre {
+  fret: number;
+  fromStr: number;
+  toStr: number;
+}
+
+/** A derived voicing: sounding dots plus optional human-fingering metadata. */
 export interface DerivedVoicing {
+  /** Label of the string that carries the primary root. */
   rootLabel: string;
   dots: ChordDot[];
+  /** Instrument-specific shape name, for example "E shape". */
+  shapeName?: string;
+  /** Explicit barres. An empty array means that the shape has no barre. */
+  barres?: ChordBarre[];
 }
