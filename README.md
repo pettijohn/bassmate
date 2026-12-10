@@ -75,17 +75,19 @@ npx serve dist
 
 The `gh-pages` branch uses the sibling worktree at `../bassmate-pages`.
 
-Run this command to build and commit the static site in the local worktree:
+Create the branch and worktree the first time with this command:
+
+```bash
+git worktree add --orphan -b gh-pages ../bassmate-pages
+```
+
+Run this command to build the static site in that worktree:
 
 ```bash
 npm run deploy
 ```
 
-If GitHub authentication is available, add `--push` to push the branch:
-
-```bash
-npm run deploy -- --push
-```
+Commit and push the `gh-pages` worktree separately.
 
 Without the dev container, install Node 22 and run `npm install` yourself. The test commands are the same.
 

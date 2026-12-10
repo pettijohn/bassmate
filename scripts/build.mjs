@@ -1,11 +1,8 @@
-/* Build: TypeScript source → static site in dist/.
+/* Build: TypeScript source and static inputs → dist/ or --out <directory>.
  *
- * - Transpiles src TS modules to dist/js as ESM (esbuild, target es2022).
- *   No bundling: the output module graph mirrors the source graph, exactly
- *   like the pre-refactor static site.
- * - Copies HTML, CSS, assets, manifest, robots, sitemap as-is.
- * - Derives the service worker cache name from a hash of the built content,
- *   so every rebuild that changes any file invalidates clients' caches.
+ * - Transpiles src TypeScript modules to the output js/ directory as ESM.
+ * - Copies src/static/ to the output root.
+ * - Processes the service worker cache name from the built content.
  */
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
@@ -16,7 +13,11 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const srcDir = path.join(root, 'src');
-const outDir = path.join(root, 'dist');
+const staticSrcDir = path.join(srcDir, 'static');
+const outIndex = process.argv.indexOf('--out');
+if (outIndex >= 0 && !process.argv[outIndex + 1]) throw new Error('--out requires a directory');
+const customOut = outIndex >= 0;
+const outDir = customOut ? path.resolve(root, process.argv[outIndex + 1]) : path.join(root, 'dist');
 
 async function walk(dir) {
   const out = [];
@@ -28,8 +29,20 @@ async function walk(dir) {
   return out;
 }
 
-// 1. Clean output.
-await rm(outDir, { recursive: true, force: true });
+const outputFiles = async () => (await walk(outDir)).filter(f => f !== path.join(outDir, '.git'));
+
+// 1. Clean output. A custom destination must already exist. Preserve its
+// linked-worktree .git file when the destination is the gh-pages worktree.
+if (customOut) {
+  if (!existsSync(outDir) || !(await stat(outDir)).isDirectory())
+    throw new Error(`output directory does not exist: ${outDir}`);
+  for (const entry of await readdir(outDir)) {
+    if (entry === '.git') continue;
+    await rm(path.join(outDir, entry), { recursive: true, force: true });
+  }
+} else {
+  await rm(outDir, { recursive: true, force: true });
+}
 
 // 2. Transpile TS → JS (per-file, ESM, no bundling).
 const tsFiles = (await walk(srcDir)).filter(f => f.endsWith('.ts') && !f.endsWith('.d.ts'));
@@ -45,33 +58,20 @@ await build({
   logLevel: 'warning',
 });
 
-// 3. Copy static assets (everything except src/ and dev files).
-const copyRoot = ['index.html', 'exercises.html', 'help.html', 'donate.html', 'contact.html',
-  'manifest.json', 'robots.txt', 'sitemap.xml', 'CNAME'];
-const copyDirs = ['css', 'assets'];
-
-for (const f of copyRoot) {
-  if (existsSync(path.join(root, f))) {
-    await mkdir(path.dirname(path.join(outDir, f)), { recursive: true });
-    await writeFile(path.join(outDir, f), await readFile(path.join(root, f)));
-  }
-}
-for (const d of copyDirs) {
-  if (!existsSync(path.join(root, d))) continue;
-  for (const f of await walk(path.join(root, d))) {
-    const rel = path.relative(path.join(root, d), f);
-    const dest = path.join(outDir, d, rel);
-    await mkdir(path.dirname(dest), { recursive: true });
-    await writeFile(dest, await readFile(f));
-  }
+// 3. Copy every static input. The build deliberately has no list of pages,
+//    assets, and site metadata to keep in sync.
+for (const f of await walk(staticSrcDir)) {
+  const rel = path.relative(staticSrcDir, f);
+  const dest = path.join(outDir, rel);
+  await mkdir(path.dirname(dest), { recursive: true });
+  await writeFile(dest, await readFile(f));
 }
 
-// 4. Service worker: copy with a content-derived cache name. The hash covers
-//    every built file except sw.js itself, so identical content reuses the
-//    same cache and any change invalidates the old one automatically.
-const swSrc = await readFile(path.join(root, 'sw.js'), 'utf8');
+// 4. Give the copied service worker a content-derived cache name.
+const swSource = path.join(staticSrcDir, 'sw.js');
+const swSrc = await readFile(swSource, 'utf8');
 const contentHash = createHash('sha256');
-for (const f of (await walk(outDir)).sort()) {
+for (const f of (await outputFiles()).sort()) {
   if (f === path.join(outDir, 'sw.js')) continue;
   contentHash.update(path.relative(outDir, f));
   contentHash.update('\0');
@@ -82,8 +82,7 @@ const versioned = swSrc.replace(/CACHE_NAME = '[^']+'/u, `CACHE_NAME = '${cacheN
 if (versioned === swSrc) throw new Error('CACHE_NAME replacement failed: pattern not found in sw.js');
 await writeFile(path.join(outDir, 'sw.js'), versioned);
 
-// 5. Report.
-const distFiles = await walk(outDir);
-console.log(`build ok: ${tsFiles.length} TS modules → dist/js, ${distFiles.length} files in dist/`);
+const builtFiles = await outputFiles();
+console.log(`build ok: ${tsFiles.length} TS modules → ${path.join(outDir, 'js')}, ${builtFiles.length} files in ${outDir}`);
 const swVersion = (await readFile(path.join(outDir, 'sw.js'), 'utf8')).match(/CACHE_NAME = '([^']+)'/)[1];
 console.log(`service worker cache: ${swVersion}`);

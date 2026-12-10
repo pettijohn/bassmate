@@ -10,7 +10,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "build": "node scripts/build.mjs",
-    "deploy": "node scripts/deploy.mjs"
+    "deploy": "node scripts/build.mjs --out ../bassmate-pages"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
