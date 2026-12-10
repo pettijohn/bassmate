@@ -1,0 +1,22 @@
+{
+  "name": "bassmate",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bassmate: interactive bass manual — scales, arpeggios and chords on the neck. TypeScript source builds to the static GitHub Pages site in dist/.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "esbuild": "^0.28.2",
+    "fast-check": "^4.11.0",
+    "jsdom": "^31.1.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

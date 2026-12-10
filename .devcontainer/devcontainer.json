@@ -1,0 +1,31 @@
+{
+  "name": "bassmate",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+
+  // The dev container only mounts the workspace; keep all caches inside it so
+  // they survive image rebuilds (/workspaces is persistent) without needing
+  // paths that exist only in other containers. .cache/ is gitignored.
+  "remoteEnv": {
+    "PLAYWRIGHT_BROWSERS_PATH": "${containerWorkspaceFolder}/.cache/ms-playwright",
+    "npm_config_cache": "${containerWorkspaceFolder}/.cache/npm"
+  },
+
+  // Caches are pinned inline because ambient environments (e.g. the pi-web
+  // runtime) can leak npm_config_cache/PLAYWRIGHT_BROWSERS_PATH values that
+  // point at paths not mounted in this container. Workspace path is stable:
+  // workspaceMount maps the local folder to the same absolute path.
+  "postCreateCommand": "npm_config_cache=/workspaces/bassmate/.cache/npm PLAYWRIGHT_BROWSERS_PATH=/workspaces/bassmate/.cache/ms-playwright sh -c 'npm install && npx playwright install chromium'",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "vitest.explorer",
+        "ms-playwright.playwright"
+      ]
+    }
+  }
+}

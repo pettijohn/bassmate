@@ -4,3 +4,12 @@
 # Sistema
 Thumbs.db
 .DS_Store
+
+# Node / build
+node_modules/
+.cache/
+.pi/
+dist/
+playwright-report/
+test-results/
+*.tsbuildinfo
