@@ -58,15 +58,22 @@ describe('deriveVoicings invariants', () => {
             expect(v.dots.length).toBe(ct.intervals.length);
             const rootDot = v.dots.find(d => d.isRoot);
             expect(rootDot).toBeDefined();
+            // i dot restano ordinati per indice di corda crescente
+            for (let i = 1; i < v.dots.length; i++) {
+              expect(v.dots[i].strIdx).toBeGreaterThan(v.dots[i - 1].strIdx);
+            }
             for (let i = 0; i < v.dots.length; i++) {
               const d = v.dots[i];
               expect(d.strIdx).toBeGreaterThanOrEqual(0);
               expect(d.strIdx).toBeLessThan(tn.strings);
               expect(d.fret).toBeGreaterThanOrEqual(0);
               expect(d.fret).toBeLessThanOrEqual(15);
+              // l'intervallo si verifica via dot.deg, non via l'indice del dot
+              const degIdx = ct.degrees.indexOf(d.deg);
+              expect(degIdx, d.deg).toBeGreaterThanOrEqual(0);
               const need = (tn.notes[d.strIdx] + d.fret) % 12;
               const rootPc = (tn.notes[rootDot!.strIdx] + rootDot!.fret) % 12;
-              expect(need).toBe((rootPc + ct.intervals[i]) % 12);
+              expect(need).toBe((rootPc + ct.intervals[degIdx]) % 12);
               expect(d.noteName).toBe(CHORD_NOTES[need]);
               expect(d.midi).toBe(tn.midiBase[d.strIdx] + d.fret);
             }
@@ -148,5 +155,19 @@ describe('chordVoicings root transposition', () => {
   it('returns [] for an unknown tuning', () => {
     const ct = CHORD_TYPES[0];
     expect(chordVoicings('nope-4', ct, 0)).toEqual([]);
+  });
+
+  it('regression: viola-4 C major derives C3–G3–E4 (strings 0/1/2, frets 0/0/2, open root)', () => {
+    const major = CHORD_TYPES.find(c => c.id === 'major')!;
+    const vs = chordVoicings('viola-4', major, 0);
+    const found = vs.find(v =>
+      v.dots.length === 3
+      && v.dots.every(d => d.strIdx <= 2)
+      && v.dots[0].strIdx === 0 && v.dots[0].fret === 0 && v.dots[0].midi === 48
+      && v.dots[1].strIdx === 1 && v.dots[1].fret === 0 && v.dots[1].midi === 55
+      && v.dots[2].strIdx === 2 && v.dots[2].fret === 2 && v.dots[2].midi === 64,
+    );
+    expect(found, JSON.stringify(vs)).toBeDefined();
+    expect(found!.dots.map(d => d.deg)).toEqual(['R', '5', '3']);
   });
 });

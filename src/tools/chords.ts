@@ -40,6 +40,7 @@ export function buildChords(sectionEl) {
       <div class="li"><span class="ld" style="background:var(--root-c)"></span><span data-i18n="chords_legend_root">Fondamentale</span></div>
       <div class="li"><span class="ld" style="background:var(--note-c)"></span><span data-i18n="chords_legend_interval">Intervallo</span></div>
       <div class="li"><span class="ld" style="border:2px solid var(--note-c)"></span><span data-i18n="chords_legend_open">Corda vuota</span></div>
+      <div class="li"><span class="ld ch-mute-key">×</span><span data-i18n="chords_legend_muted">Corda mutata</span></div>
     </div>
     <div class="chord-grid" id="chGrid"></div>
   `;
@@ -154,8 +155,10 @@ export function renderChords() {
 
 /* Diagramma accordo: n corde (4/5/6) dalla accordatura attiva.
    La corda più bassa (index 0) è la colonna più a sinistra, come da
-   convenzione dei diagrammi; lo spessore diminuisce verso le corde acute. */
-function buildSVG(v: DerivedVoicing, tuning: Tuning) {
+   convenzione dei diagrammi; lo spessore diminuisce verso le corde acute.
+   Le corde non suonate ricevono una × (cd-mute) sulla riga dei markers
+   vuoti; le corde mutate non vengono ponticate da un cd-barre. */
+export function buildSVG(v: DerivedVoicing, tuning: Tuning) {
   const n = tuning.strings;
   const X0 = 15, X1 = 78;
   const sx = (i: number) => n === 1 ? (X0 + X1) / 2 : X0 + (i * (X1 - X0)) / (n - 1);
@@ -186,6 +189,36 @@ function buildSVG(v: DerivedVoicing, tuning: Tuning) {
     s += `<text x="${sx(si)}" y="${NUT_Y - 18}" text-anchor="middle" class="cd-txt" font-size="8">${tuning.labels[si] || ''}</text>`;
   for (const d of opened)
     s += `<circle class="${d.isRoot ? 'cd-ropen' : 'cd-iopen'}" cx="${sx(d.strIdx)}" cy="${NUT_Y - 8}" r="5"/>`;
+  // × sulle corde non suonate, allineate alla riga dei marker vuoti
+  const played = new Set(dots.map(d => d.strIdx));
+  for (let si = 0; si < n; si++) {
+    if (played.has(si)) continue;
+    s += `<text class="cd-mute" x="${sx(si)}" y="${NUT_Y - 8}" dy="3.5" text-anchor="middle" font-size="10">×</text>`;
+  }
+  // Barre: run di ≥2 corde contigue allo stesso tasto positivo. Non si
+  // pontificano gap né corde vuote (le run nascono solo da dot fretted
+  // contigui sullo stesso tasto > 0).
+  const byFret = new Map<number, number[]>();
+  for (const d of fretted) {
+    if (!byFret.has(d.fret)) byFret.set(d.fret, []);
+    byFret.get(d.fret)!.push(d.strIdx);
+  }
+  for (const [fret, strs] of byFret) {
+    strs.sort((a, b) => a - b);
+    let start = 0;
+    for (let i = 1; i <= strs.length; i++) {
+      if (i < strs.length && strs[i] === strs[i - 1] + 1) continue;
+      if (i - start >= 2) {
+        const row = fret - sf;
+        if (row >= 0 && row < NF) {
+          const y = NUT_Y + row * FH + FH / 2;
+          const x1 = sx(strs[start]), x2 = sx(strs[i - 1]);
+          s += `<rect class="cd-barre" x="${x1 - 10}" y="${y - 10}" width="${x2 - x1 + 20}" height="20" rx="10"/>`;
+        }
+      }
+      start = i;
+    }
+  }
   for (const d of fretted) {
     const row = d.fret - sf;
     if (row < 0 || row >= NF) continue;

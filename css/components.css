@@ -192,6 +192,9 @@
 .cd-ropen { fill: none; stroke: var(--root-c); stroke-width: 1.5; }
 .cd-iopen { fill: none; stroke: var(--note-c); stroke-width: 1.5; }
 .cd-lbl { fill: #fff; font-size: 7.5px; font-family: var(--font-mono); font-weight: 700; }
+.cd-barre { fill: var(--note-c); opacity: 0.22; }
+.cd-mute { fill: var(--muted); font-weight: 700; }
+.ch-mute-key { display: inline-flex; align-items: center; justify-content: center; color: var(--muted); font-weight: 700; background: none; }
 
 /* ---------- viste / sezioni ---------- */
 .view-section { display: none; }

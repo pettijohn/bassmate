@@ -102,12 +102,14 @@ export const CHORD_TYPES: ChordSpec[] = [
  * Per ogni corda radice e ogni sottoinsieme di `m` corde (m = numero di
  * intervalli della specie) che includono la radice e stanno sopra di essa in
  * pitch (indici più alti = più acute, convenzione low→high), per ogni tasto
- * radice 0..MAX_ROOT_FRET: assegna gli intervalli alle corde del sottoinsieme
- * in ordine di pitch; il tasto di ogni intervallo è la posizione ≤ MAX_FRET
- * più vicina al tasto della root (le forme compatte vivono attorno alla root).
- * Mantiene solo le forme compatte (span ≤ MAX_FRET_SPAN e span in semitoni
- * ≤ MAX_PITCH_SPAN, tasti 0..MAX_FRET) e deduplica per
- * (corda radice, forma relativa), preferendo il tasto radice più basso.
+ * radice 0..MAX_ROOT_FRET: la root resta sulla corda più bassa del
+ * sottoinsieme; gli intervalli non-root sono distribuiti sulle corde restanti
+ * in TUTTE le permutazioni possibili; il tasto di ogni intervallo è la
+ * posizione ≤ MAX_FRET più vicina al tasto della root (le forme compatte
+ * vivono attorno alla root). Mantiene solo le forme compatte (span ≤
+ * MAX_FRET_SPAN e span in semitoni ≤ MAX_PITCH_SPAN, tasti 0..MAX_FRET) e
+ * deduplica per (corda radice, forma relativa), preferendo il tasto radice
+ * più basso. I dot restano ordinati per indice di corda crescente.
  *
  * Ritorna fino a VOICING_LIMIT voicing con il nome della corda radice,
  * ordinati per corda radice (dalle più basse).
@@ -121,47 +123,53 @@ export function deriveVoicings(tuning: Tuning, spec: ChordSpec, limit = VOICING_
   for (let rootStr = 0; rootStr + m - 1 < n; rootStr++) {
     // tutti i sottoinsiemi di m corde con min = rootStr, ordinate per pitch
     for (const strSet of stringSubsets(n, rootStr, m)) {
-      for (let rootFret = 0; rootFret <= MAX_ROOT_FRET; rootFret++) {
-        const rootPc = (tuning.notes[rootStr] + rootFret) % 12;
-        const dots: ChordDot[] = [];
-        let ok = true;
-        for (let i = 0; i < m; i++) {
-          const s = strSet[i];
-          const need = (rootPc + spec.intervals[i]) % 12;
-          // fra i tasti che realizza l'intervallo su questa corda, scegli quello
-          // più vicino al tasto della root (le forme compatte del basso vivono
-          // attorno alla root); a parità, il tasto più basso.
-          let fret = -1;
-          for (let f = 0; f <= MAX_FRET; f++) {
-            if ((tuning.notes[s] + f) % 12 !== need) continue;
-            if (fret < 0 || Math.abs(f - rootFret) < Math.abs(fret - rootFret)) fret = f;
+      // la root resta sulla corda più bassa del sottoinsieme; le corde
+      // restanti ricevono gli intervalli non-root in ogni permutazione
+      for (const perm of intervalPermutations(m - 1)) {
+        const intervalAt = [0, ...perm]; // intervalAt[k] = indice dell'intervallo sulla k-esima corda
+        for (let rootFret = 0; rootFret <= MAX_ROOT_FRET; rootFret++) {
+          const rootPc = (tuning.notes[rootStr] + rootFret) % 12;
+          const dots: ChordDot[] = [];
+          let ok = true;
+          for (let k = 0; k < m; k++) {
+            const s = strSet[k];
+            const iv = intervalAt[k];
+            const need = (rootPc + spec.intervals[iv]) % 12;
+            // fra i tasti che realizza l'intervallo su questa corda, scegli quello
+            // più vicino al tasto della root (le forme compatte del basso vivono
+            // attorno alla root); a parità, il tasto più basso.
+            let fret = -1;
+            for (let f = 0; f <= MAX_FRET; f++) {
+              if ((tuning.notes[s] + f) % 12 !== need) continue;
+              if (fret < 0 || Math.abs(f - rootFret) < Math.abs(fret - rootFret)) fret = f;
+            }
+            if (fret < 0) { ok = false; break; }
+            dots.push({
+              strIdx: s,
+              fret,
+              deg: spec.degrees[iv],
+              isRoot: iv === 0,
+              noteName: '', midi: 0,
+            });
           }
-          if (fret < 0) { ok = false; break; }
-          dots.push({
-            strIdx: s,
-            fret,
-            deg: spec.degrees[i],
-            isRoot: i === 0,
-            noteName: '', midi: 0,
-          });
+          if (!ok) continue;
+          // la root è il primo intervallo sulla prima corda del sottoinsieme
+          if (dots[0].strIdx !== rootStr || !dots[0].isRoot) continue;
+          const frets = dots.map(d => d.fret);
+          const fretSpan = Math.max(...frets) - Math.min(...frets);
+          if (fretSpan > MAX_FRET_SPAN) continue;
+          // compattezza in altezza: le forme vicine al manico vincono gli
+          // equilibri (es. su nstd-6 preferisce C2+G2 a C2+G4)
+          const midis = dots.map(d => tuning.midiBase[d.strIdx] + d.fret);
+          const pitchSpan = Math.max(...midis) - Math.min(...midis);
+          // dedup per (corda radice, forma relativa): il tasto radice più basso wins
+          const shape = dots.map(d => `${d.strIdx - rootStr}:${d.fret - rootFret}`).join(',');
+          const key = `${rootStr}|${shape}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          const score = rootStr * 1000000 + rootFret * 10000 + fretSpan * 100 + pitchSpan;
+          found.push({ score, pitchSpan, voicing: complete(voicingFrom(dots, tuning.labels[rootStr]), tuning) });
         }
-        if (!ok) continue;
-        // la root è il primo intervallo sulla prima corda del sottoinsieme
-        if (dots[0].strIdx !== rootStr) continue;
-        const frets = dots.map(d => d.fret);
-        const fretSpan = Math.max(...frets) - Math.min(...frets);
-        if (fretSpan > MAX_FRET_SPAN) continue;
-        // compattezza in altezza: le forme vicine al manico vincono gli
-        // equilibri (es. su nstd-6 preferisce C2+G2 a C2+G4)
-        const midis = dots.map(d => tuning.midiBase[d.strIdx] + d.fret);
-        const pitchSpan = Math.max(...midis) - Math.min(...midis);
-        // dedup per (corda radice, forma relativa): il tasto radice più basso wins
-        const shape = dots.map(d => `${d.strIdx - rootStr}:${d.fret - rootFret}`).join(',');
-        const key = `${rootStr}|${shape}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        const score = rootStr * 1000000 + rootFret * 10000 + fretSpan * 100 + pitchSpan;
-        found.push({ score, pitchSpan, voicing: complete(voicingFrom(dots, tuning.labels[rootStr]), tuning) });
       }
     }
   }
@@ -189,6 +197,23 @@ function stringSubsets(n: number, min: number, m: number): number[][] {
     for (let i = start; i < n; i++) comb(i + 1, [...chosen, i]);
   };
   comb(min + 1, []);
+  return out;
+}
+
+/** Tutte le permutazioni di [1, ..., count] (backtracking ricorsivo con swap). */
+function intervalPermutations(count: number): number[][] {
+  if (count <= 0) return [[]];
+  const out: number[][] = [];
+  const arr = Array.from({ length: count }, (_, i) => i + 1);
+  const permute = (k: number) => {
+    if (k === count) { out.push([...arr]); return; }
+    for (let i = k; i < count; i++) {
+      [arr[k], arr[i]] = [arr[i], arr[k]];
+      permute(k + 1);
+      [arr[k], arr[i]] = [arr[i], arr[k]];
+    }
+  };
+  permute(0);
   return out;
 }
 
