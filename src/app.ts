@@ -13,8 +13,8 @@ import { icon } from './ui/icons.js';
 import { renderFretboard } from './ui/fretboard.js';
 import { buildChords, refreshChords } from './tools/chords.js';
 import { buildMetro } from './ui/metro.js';
-import { buildQuiz } from './tools/quiz.js';
-import { buildGrids } from './ui/grids.js';
+import { buildQuiz, refreshQuiz } from './tools/quiz.js';
+import { buildGrids, refreshGrids } from './ui/grids.js';
 import { buildTuner, stopTuner } from './tools/tuner.js';
 import { buildGrooveTrainer, stopGrooveTrainer } from './tools/grooveTrainer.js';
 
@@ -174,6 +174,10 @@ function init() {
       renderAll();
     }
     if (builtTools.has('chords') && changed.some(k => k === 'root' || k === 'tuning')) refreshChords();
+    // Quiz e Grids hanno il selettore accordatura condiviso: risincronizza
+    // le pilloline quando l'accordatura cambia altrove (Studio/Accordi/URL).
+    if (builtTools.has('quiz') && changed.includes('tuning')) refreshQuiz();
+    if (builtTools.has('grids') && changed.includes('tuning')) refreshGrids();
   });
 }
 

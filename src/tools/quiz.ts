@@ -3,11 +3,12 @@
    Nota, Grado, Orecchio, Mistero. Punteggio con combo, timer, rank finale.
    Self-contained: genera le domande dai dati di theory.js.
    ========================================================================= */
-import { state } from '../core/state.js';
+import { state, set } from '../core/state.js';
 import { t } from '../core/i18n.js';
 import {
   SCALES, TUNINGS, NOTES_EN, NOTES_IT, scaleNotes, getDeg, scaleField,
 } from '../core/theory.js';
+import type { Tuning } from '../core/types.js';
 import { playNote, playSequence } from '../audio/synth.js';
 
 const POOL = ['major', 'minor', 'minPenta', 'majPenta', 'dorian', 'mixo', 'blues', 'harmMin'];
@@ -35,6 +36,7 @@ let host;
 
 export function buildQuiz(sectionEl) {
   host = sectionEl;
+  // ast-grep-ignore: no-inner-html — template statico; solo t()/state.lang, nessun dato utente
   host.innerHTML = `
     <div style="margin-bottom:14px">
       <div class="head-eyebrow" data-i18n="quiz">Quiz</div>
@@ -68,6 +70,10 @@ export function buildQuiz(sectionEl) {
             <button data-v="0">∞</button>
           </div>
         </div>
+        <div class="tp-group">
+          <span class="row-label" data-i18n="tuning">Accordatura</span>
+          <div class="row" id="qTuning" style="flex-wrap:wrap;gap:6px"></div>
+        </div>
         <button class="pill on quiz-start" id="qStart">▶ <span data-i18n="quiz_start">Inizia</span></button>
       </div>
       <div class="quiz-best muted" id="qBest"></div>
@@ -90,8 +96,30 @@ export function buildQuiz(sectionEl) {
   `;
   bind();
   syncSetup();
+  buildTuningPills();
   showBest();
   document.querySelectorAll<HTMLElement>('#quiz [data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+}
+
+/** Selettore accordatura a pilloline (come in Accordi): condivisa con lo Studio. */
+function buildTuningPills() {
+  const el = host.querySelector('#qTuning');
+  el.innerHTML = '';
+  for (const [key, tn] of Object.entries(TUNINGS) as [string, Tuning][]) {
+    const b = document.createElement('button');
+    b.className = 'pill' + (key === state.tuning ? ' on' : '');
+    b.dataset.tuning = key;
+    b.textContent = tn.short;
+    b.title = tn[state.lang as 'it' | 'en'] || tn.en;
+    el.appendChild(b);
+  }
+}
+
+/** Risincronizza le pilloline quando l'accordatura cambia altrove
+    (Studio/Accordi/URL); le domande leggono già state.tuning dal vivo. */
+export function refreshQuiz() {
+  if (!host) return;
+  buildTuningPills();
 }
 
 function showBest() {
@@ -107,6 +135,11 @@ function bind() {
   host.querySelector('#qMode').addEventListener('click', e => seg(e, v => QZ.mode = v));
   host.querySelector('#qDiff').addEventListener('click', e => seg(e, v => QZ.diff = v));
   host.querySelector('#qTime').addEventListener('click', e => seg(e, v => QZ.timeLimit = +v));
+  host.querySelector('#qTuning').addEventListener('click', e => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-tuning]'); if (!b) return;
+    set({ tuning: b.dataset.tuning });         // condiviso con Studio e Accordi
+    buildTuningPills();
+  });
   host.querySelector('#qStart').addEventListener('click', start);
   host.querySelector('#qStop').addEventListener('click', () => end(true));
   host.querySelector('#qPrompt').addEventListener('click', e => {
@@ -140,7 +173,7 @@ function start() {
   nextQuestion();
 }
 
-function end(stopped) {
+function end(_stopped) {
   QZ.running = false;
   clearInterval(QZ.timerId);
   if (QZ.score > QZ.best) { QZ.best = QZ.score; localStorage.setItem('bm2_quiz_best', String(QZ.best)); }
