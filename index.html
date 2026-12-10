@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="it" data-mode="simple">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bassmate — Manuale interattivo del basso</title>
+  <meta name="description" content="Bassmate: il manuale interattivo del basso. Scale, arpeggi e accordi per blues, funk, jazz, rock e metal sul manico, con audio, metronomo, quiz e griglie stampabili. Funziona offline.">
+  <meta name="keywords" content="basso, manico, scale basso, arpeggi basso, accordi basso, blues, funk, jazz, metronomo, quiz basso, accordature, drop d, manuale basso, fretboard bass">
+  <meta name="author" content="PiscoFactory">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://bassmate.it/">
+
+  <meta name="theme-color" content="#08080f">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bassmate">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bassmate.it/">
+  <meta property="og:title" content="Bassmate — Manuale interattivo del basso">
+  <meta property="og:description" content="Scale, arpeggi e accordi sul manico per blues, funk, jazz, rock e metal. Audio, metronomo, quiz e griglie stampabili. Gratis e offline.">
+  <meta property="og:image" content="https://bassmate.it/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bassmate — manuale interattivo del basso">
+  <meta property="og:site_name" content="Bassmate">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bassmate — Manuale interattivo del basso">
+  <meta name="twitter:description" content="Scale, arpeggi e accordi sul manico, metronomo, quiz e griglie stampabili. Gratis e offline.">
+  <meta name="twitter:image" content="https://bassmate.it/assets/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Bassmate",
+    "operatingSystem": "Any",
+    "applicationCategory": "MusicApplication",
+    "applicationSubCategory": "Bass Guitar",
+    "browserRequirements": "Requires a modern browser with JavaScript enabled",
+    "inLanguage": ["it", "en"],
+    "url": "https://bassmate.it/",
+    "sameAs": "https://github.com/RobyPisco/bassmate",
+    "description": "Manuale interattivo del basso: scale, arpeggi e accordi sul manico per blues, funk, jazz, rock e metal, con audio, metronomo, quiz e griglie stampabili. Funziona offline come PWA.",
+    "image": "https://bassmate.it/assets/og-image.png",
+    "screenshot": "https://bassmate.it/assets/og-image.png",
+    "softwareVersion": "2.0",
+    "datePublished": "2026-06-15",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "author": { "@type": "Person", "name": "Roberto Pisconti", "url": "https://github.com/RobyPisco" },
+    "publisher": { "@type": "Organization", "name": "PiscoFactory" },
+    "featureList": [
+      "Manico interattivo del basso (4, 5, 6 corde)",
+      "30 tra scale e arpeggi con descrizione e generi d'uso",
+      "Libreria accordi con diagrammi",
+      "Metronomo con groove e batteria",
+      "Quiz sul manico",
+      "Griglie vuote stampabili",
+      "PWA offline, italiano e inglese"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Bassmate è gratuito?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sì, Bassmate è completamente gratuito, senza account né pubblicità, e funziona anche offline." } },
+      { "@type": "Question", "name": "Quali scale posso studiare sul basso con Bassmate?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Oltre 30 tra scale e arpeggi: pentatoniche, blues, modi, scale jazz (bebop, alterata), minore armonica e melodica, e altre, organizzate anche per genere (blues, funk, jazz, rock, metal, latin)." } },
+      { "@type": "Question", "name": "Funziona su 4, 5 e 6 corde e con accordature alternate?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sì. Bassmate supporta bassi a 4, 5 e 6 corde e diverse accordature come Standard, Drop D, Drop C e altre." } },
+      { "@type": "Question", "name": "Posso usare Bassmate offline o installarlo sul telefono?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sì. Bassmate è una PWA: si installa su iOS e Android e funziona senza connessione." } }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+<h1 class="sr-only">Bassmate — Manuale interattivo del basso: scale, arpeggi e accordi sul manico</h1>
+<noscript>
+  <p style="padding:16px;text-align:center">Bassmate richiede JavaScript per il manico interattivo. Attivalo nel browser. — Bassmate needs JavaScript enabled for the interactive fretboard.</p>
+</noscript>
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="hd">
+    <a href="index.html" class="hd-logo" aria-label="Bassmate home">
+      <span class="glyph">𝄢</span>
+      <span class="name">Bassmate<small>PiscoFactory</small></span>
+    </a>
+
+    <nav class="hd-nav" id="navTabs" aria-label="Sezioni"></nav>
+
+    <span class="hd-spacer"></span>
+
+    <div class="hd-tools">
+      <div class="seg" id="modeSeg" role="group" aria-label="Modalità">
+        <button data-v="simple" data-i18n="mode_simple">Semplice</button>
+        <button data-v="advanced" data-i18n="mode_advanced">Avanzata</button>
+      </div>
+      <div class="seg" id="langSeg" role="group" aria-label="Lingua">
+        <button data-v="it">IT</button>
+        <button data-v="en">EN</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" title="Tema" aria-label="Tema"></button>
+      <button class="icon-btn" id="audioBtn" title="Audio" aria-label="Audio"></button>
+      <a class="icon-btn" id="exercisesBtn" href="exercises.html" title="Esercizi" aria-label="Esercizi"></a>
+      <a class="icon-btn" id="helpBtn" href="help.html" title="Guida" aria-label="Guida"></a>
+      <a class="icon-btn" id="donateBtn" href="donate.html" title="Offrimi un caffè" aria-label="Offrimi un caffè"></a>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- STUDIO -->
+    <section id="studio" class="view-section active">
+      <div class="studio-grid">
+
+        <!-- RIEPILOGO FILTRI (solo mobile): apre il pannello filtri -->
+        <button class="mf-bar" id="filterBar" type="button" aria-controls="sidebar" aria-expanded="false"></button>
+        <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+
+        <!-- SIDEBAR (su mobile diventa pannello dal basso) -->
+        <aside class="sidebar" id="sidebar"><!-- iniettata --></aside>
+
+        <!-- MAIN -->
+        <div class="studio-main">
+          <div class="studio-head" id="studioHead"><!-- titolo + opzioni iniettati --></div>
+
+          <div class="posbar hide" id="posbar">
+            <button class="pill" id="posPrev" data-i18n-title="pos_prev">◀</button>
+            <span class="pos-txt" id="posTxt"></span>
+            <button class="pill" id="posNext" data-i18n-title="pos_next">▶</button>
+          </div>
+
+          <div id="fretboard"></div>
+
+          <div class="legend">
+            <div class="li"><span class="ld" style="background:var(--root-c); box-shadow:0 0 8px var(--root-g)"></span><span data-i18n="leg_root">Nota radice</span></div>
+            <div class="li"><span class="ld" style="background:var(--note-c); box-shadow:0 0 8px var(--note-g)"></span><span data-i18n="leg_note">Nota della scala</span></div>
+          </div>
+
+          <!-- TRANSPORT (metronomo integrato) -->
+          <div class="transport card" id="transport"><!-- iniettato --></div>
+
+          <!-- PANNELLI TEORIA -->
+          <div class="panels">
+            <div class="card card-pad panel" id="harmPanel"></div>
+            <div class="card card-pad panel" id="formulaPanel"></div>
+            <div class="card card-pad panel" id="sharePanel"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ACCORDI -->
+    <section id="chords" class="view-section"></section>
+
+    <!-- METRONOMO -->
+    <section id="metro" class="view-section"></section>
+
+    <!-- GROOVE TRAINER -->
+    <section id="groove" class="view-section"></section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="view-section"></section>
+
+    <!-- TUNER -->
+    <section id="tuner" class="view-section"></section>
+
+    <!-- GRIGLIE (manici vuoti stampabili) -->
+    <section id="grids" class="view-section"></section>
+  </main>
+
+  <!-- BOTTOM TAB BAR (mobile) -->
+  <nav class="tabbar" id="tabbar" aria-label="Navigazione rapida"></nav>
+
+</div>
+
+<!-- Contenuto statico per indicizzazione / SEO -->
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Bassmate</strong> è il manuale interattivo del basso: esplora <strong>scale</strong>, <strong>arpeggi</strong> e <strong>accordi</strong> direttamente sul manico, ascolta il suono, allena il tempo col metronomo e mettiti alla prova col quiz. Gratis, senza account, funziona offline.</p>
+    <p class="foot-kw"><strong>Scale e arpeggi:</strong> Maggiore, Minore naturale, Pentatonica maggiore e minore, Blues, Dorico, Frigio, Lidio, Misolidio, Locrio, Minore armonica e melodica, Bebop, Lidio dominante, Alterata, Frigio dominante (spagnola), Diminuita, Esatonale, Cromatica, più arpeggi Maj7, min7, dom7, m7♭5 e dim7.</p>
+    <p class="foot-kw"><strong>Generi:</strong> Blues · Funk · Rock · Metal · Jazz · Latin · Pop. <strong>Bassi:</strong> 4, 5 e 6 corde, accordature Standard, Drop D, Drop C e altre.</p>
+    <nav class="foot-links" aria-label="Pagine">
+      <a href="exercises.html">Esercizi</a> · <a href="help.html">Guida</a> · <a href="donate.html">Sostieni</a> · <a href="contact.html">Contatti</a> · <a href="https://github.com/RobyPisco/bassmate" rel="noopener">GitHub</a>
+    </nav>
+    <p class="foot-copy">© Bassmate · bassmate.it — PiscoFactory</p>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
