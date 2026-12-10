@@ -12,7 +12,7 @@ describe('TUNINGS integrity', () => {
 
   it('has the expected tunings', () => {
     expect(keys.sort()).toEqual(
-      ['bstd-4', 'dropc-4', 'dropd-4', 'eb-4', 'std-4', 'std-5', 'std-6'].sort(),
+      ['bstd-4', 'dropc-4', 'dropd-4', 'eb-4', 'std-4', 'std-5', 'std-6', 'viola-4', 'nstd-6'].sort(),
     );
   });
 

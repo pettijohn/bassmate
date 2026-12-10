@@ -173,7 +173,7 @@ function init() {
     if (changed.some(k => ['root', 'scale', 'tuning', 'label', 'view', 'hand', 'boxStart', 'genre'].includes(k))) {
       renderAll();
     }
-    if (chordsBuilt && changed.includes('root')) refreshChords();
+    if (chordsBuilt && changed.some(k => k === 'root' || k === 'tuning')) refreshChords();
   });
 }
 

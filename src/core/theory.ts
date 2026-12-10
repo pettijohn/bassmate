@@ -234,6 +234,8 @@ export const TUNINGS = {
   'bstd-4':  { strings: 4, notes: [11,4,9,2],      labels: ['B','E','A','D'],         midiBase: [23,28,33,38],          it: 'B Standard (4)',  en: 'B Standard (4)',  short: 'B Std 4' },
   'std-5':   { strings: 5, notes: [11,4,9,2,7],    labels: ['B','E','A','D','G'],     midiBase: [23,28,33,38,43],       it: 'Standard (5)',   en: 'Standard (5)',   short: 'Std 5' },
   'std-6':   { strings: 6, notes: [11,4,9,2,7,0],  labels: ['B','E','A','D','G','C'], midiBase: [23,28,33,38,43,48],    it: 'Standard (6)',   en: 'Standard (6)',   short: 'Std 6' },
+  'viola-4': { strings: 4, notes: [0,7,2,9],       labels: ['C','G','D','A'],         midiBase: [48,55,62,69],          it: 'Viola (4)',      en: 'Viola (4)',       short: 'Viola' },
+  'nstd-6':  { strings: 6, notes: [0,7,2,9,4,7],   labels: ['C','G','D','A','E','G'], midiBase: [36,43,50,57,64,67],    it: 'New Standard (6)', en: 'New Standard (6)', short: 'NST 6' },
 };
 
 /* Spessore corde indicizzato come TUNINGS (index 0 = corda più bassa = più spessa). */

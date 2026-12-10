@@ -1,141 +1,229 @@
 /* =========================================================================
-   CHORDS — libreria accordi per basso (4 corde, standard E·A·D·G).
-   Portato da chords.html v1. Data-driven: ogni tipo è un oggetto con
-   voicing relativi (ds = corde sopra la root, df = offset di tasto).
-   computeDots() calcola le posizioni reali sul manico per una data root.
+   CHORDS — libreria accordi per basso, tuning-driven.
+   Ogni tipo di accordo è definito per contenuto intervallare (semitoni dalla
+   root). I voicing NON sono più hard-coded: deriveVoicings() li deriva dalla
+   accordatura attiva (TUNINGS, ordine low→high) enumerando le forme compatte
+   sul manico. chordVoicings() le trasporta sulla root richiesta.
    ========================================================================= */
+import { TUNINGS } from './theory.js';
+import type { Tuning, ChordSpec, ChordDot, DerivedVoicing } from './types.js';
 
 export const CHORD_NOTES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-export const CHORD_OPEN = [7, 2, 9, 4];        // strIdx 0=G 1=D 2=A 3=E (pitch class)
-export const CHORD_MIDI = [43, 38, 33, 28];    // MIDI corda a vuoto: G2 D2 A1 E1
-export const CHORD_STR_LABEL = ['G','D','A','E'];
+
+/** Compattezza: span massimo in tasti tra il tasto più alto e quello più basso. */
+const MAX_FRET_SPAN = 4;
+/** Radice cercata fino a questo tasto (le root gravi su corde basse). */
+const MAX_ROOT_FRET = 12;
+/** Tetto absolute dei tasti (come il vecchio computeDots). */
+const MAX_FRET = 15;
+/** Voicing restituiti per specie (come il vecchio library: 2–3 per tipo). */
+const VOICING_LIMIT = 3;
 
 /*
-  Tipo accordo: { id, symbol, it:{name,desc}, en:{name,desc}, genres, voicings:[...] }
-  Voicing: { rootStr (3=E..0=G), label, dots:[{ds,df,deg}] }
+  Tipo accordo: { id, symbol, it/en, genres, intervals, degrees }
+  I voicing sono derivati da deriveVoicings(tuning, spec) — vedi sotto.
 */
-export const CHORD_TYPES = [
+export const CHORD_TYPES: ChordSpec[] = [
   { id:'power5', symbol:'5',
     it:{ name:'Power 5a', desc:'Solo fondamentale e quinta: l\'accordo del rock e del metal, potente e neutro.' },
     en:{ name:'Power 5th', desc:'Root and fifth only: the rock and metal chord, powerful and neutral.' },
     genres:['rock','metal'],
-    voicings:[
-      {rootStr:3,label:'on E',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:2,deg:'5'}]},
-      {rootStr:2,label:'on A',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:2,deg:'5'}]},
-      {rootStr:1,label:'on D',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:2,deg:'5'}]},
-    ]},
+    intervals:[0, 7], degrees:['R','5'] },
   { id:'octave', symbol:'8va',
     it:{ name:'Ottava', desc:'Fondamentale raddoppiata all\'ottava: il "riff a ottave" di funk e disco.' },
     en:{ name:'Octave', desc:'Root doubled an octave up: the funk and disco octave riff.' },
     genres:['funk','pop'],
-    voicings:[
-      {rootStr:3,label:'on E',dots:[{ds:0,df:0,deg:'R'},{ds:2,df:2,deg:'8'}]},
-      {rootStr:2,label:'on A',dots:[{ds:0,df:0,deg:'R'},{ds:2,df:2,deg:'8'}]},
-    ]},
+    intervals:[0, 12], degrees:['R','8'] },
   { id:'power5oct', symbol:'5+8',
     it:{ name:'Power + Ottava', desc:'Power chord con l\'ottava: corpo pieno per riff potenti.' },
     en:{ name:'Power + Octave', desc:'Power chord plus octave: full body for heavy riffs.' },
     genres:['rock','metal'],
-    voicings:[
-      {rootStr:3,label:'on E',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:2,deg:'5'},{ds:2,df:2,deg:'8'}]},
-      {rootStr:2,label:'on A',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:2,deg:'5'},{ds:2,df:2,deg:'8'}]},
-    ]},
+    intervals:[0, 7, 12], degrees:['R','5','8'] },
   { id:'major', symbol:'',
     it:{ name:'Maggiore', desc:'Triade maggiore (R·3·5): suono pieno e luminoso.' },
     en:{ name:'Major', desc:'Major triad (R·3·5): full, bright sound.' },
     genres:['pop','rock','country'],
-    voicings:[
-      {rootStr:3,label:'on E',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:-1,deg:'3'},{ds:2,df:-3,deg:'5'}]},
-      {rootStr:2,label:'on A',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:-1,deg:'3'},{ds:2,df:-3,deg:'5'}]},
-    ]},
+    intervals:[0, 4, 7], degrees:['R','3','5'] },
   { id:'minor', symbol:'m',
     it:{ name:'Minore', desc:'Triade minore (R·♭3·5): colore scuro e malinconico.' },
     en:{ name:'Minor', desc:'Minor triad (R·♭3·5): dark, melancholic colour.' },
     genres:['pop','rock'],
-    voicings:[
-      {rootStr:3,label:'on E',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:-2,deg:'♭3'},{ds:2,df:-3,deg:'5'}]},
-      {rootStr:2,label:'on A',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:-2,deg:'♭3'},{ds:2,df:-3,deg:'5'}]},
-    ]},
+    intervals:[0, 3, 7], degrees:['R','♭3','5'] },
   { id:'sus2', symbol:'sus2',
     it:{ name:'Sospesa 2', desc:'La 2ª al posto della 3ª: suono aperto e sospeso.' },
     en:{ name:'Suspended 2', desc:'The 2nd replaces the 3rd: open, suspended sound.' },
     genres:['pop','rock'],
-    voicings:[
-      {rootStr:3,label:'on E',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:-3,deg:'2'},{ds:2,df:-3,deg:'5'}]},
-      {rootStr:2,label:'on A',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:-3,deg:'2'},{ds:2,df:-3,deg:'5'}]},
-    ]},
+    intervals:[0, 2, 7], degrees:['R','2','5'] },
   { id:'sus4', symbol:'sus4',
     it:{ name:'Sospesa 4', desc:'La 4ª al posto della 3ª: tensione che chiede risoluzione.' },
     en:{ name:'Suspended 4', desc:'The 4th replaces the 3rd: tension wanting to resolve.' },
     genres:['pop','rock'],
-    voicings:[
-      {rootStr:3,label:'on E',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:0,deg:'4'},{ds:2,df:-3,deg:'5'}]},
-      {rootStr:2,label:'on A',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:0,deg:'4'},{ds:2,df:-3,deg:'5'}]},
-    ]},
+    intervals:[0, 5, 7], degrees:['R','4','5'] },
   { id:'aug', symbol:'+',
     it:{ name:'Aumentata', desc:'Quinta aumentata (R·3·♯5): colore sospeso e inquieto.' },
     en:{ name:'Augmented', desc:'Raised fifth (R·3·♯5): suspended, restless colour.' },
     genres:['jazz'],
-    voicings:[
-      {rootStr:3,label:'on E',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:-1,deg:'3'},{ds:2,df:-2,deg:'♯5'}]},
-      {rootStr:2,label:'on A',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:-1,deg:'3'},{ds:2,df:-2,deg:'♯5'}]},
-    ]},
+    intervals:[0, 4, 8], degrees:['R','3','♯5'] },
   { id:'dim', symbol:'°',
     it:{ name:'Diminuita', desc:'Terza e quinta abbassate (R·♭3·♭5): tensione drammatica.' },
     en:{ name:'Diminished', desc:'Lowered third and fifth (R·♭3·♭5): dramatic tension.' },
     genres:['jazz','metal'],
-    voicings:[
-      {rootStr:3,label:'on E',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:-2,deg:'♭3'},{ds:2,df:-4,deg:'♭5'}]},
-      {rootStr:2,label:'on A',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:-2,deg:'♭3'},{ds:2,df:-4,deg:'♭5'}]},
-    ]},
+    intervals:[0, 3, 6], degrees:['R','♭3','♭5'] },
   { id:'dom7', symbol:'7',
     it:{ name:'Dominante 7', desc:'R·3·♭7: la tensione del blues e del turnaround jazz.' },
     en:{ name:'Dominant 7', desc:'R·3·♭7: the tension of blues and jazz turnarounds.' },
     genres:['blues','jazz','funk'],
-    voicings:[
-      {rootStr:3,label:'on E',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:-1,deg:'3'},{ds:2,df:0,deg:'♭7'}]},
-      {rootStr:2,label:'on A',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:-1,deg:'3'},{ds:2,df:0,deg:'♭7'}]},
-    ]},
+    intervals:[0, 4, 10], degrees:['R','3','♭7'] },
   { id:'maj7', symbol:'maj7',
     it:{ name:'Maggiore 7', desc:'R·3·7: morbido ed elegante, suono soul e jazz.' },
     en:{ name:'Major 7', desc:'R·3·7: soft and elegant, soul and jazz sound.' },
     genres:['jazz','funk'],
-    voicings:[
-      {rootStr:3,label:'on E',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:-1,deg:'3'},{ds:2,df:1,deg:'7'}]},
-      {rootStr:2,label:'on A',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:-1,deg:'3'},{ds:2,df:1,deg:'7'}]},
-    ]},
+    intervals:[0, 4, 11], degrees:['R','3','7'] },
   { id:'min7', symbol:'m7',
     it:{ name:'Minore 7', desc:'R·♭3·♭7: l\'accordo del groove, cuore di funk e soul.' },
     en:{ name:'Minor 7', desc:'R·♭3·♭7: the groove chord, heart of funk and soul.' },
     genres:['funk','jazz'],
-    voicings:[
-      {rootStr:3,label:'on E',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:-2,deg:'♭3'},{ds:2,df:0,deg:'♭7'}]},
-      {rootStr:2,label:'on A',dots:[{ds:0,df:0,deg:'R'},{ds:1,df:-2,deg:'♭3'},{ds:2,df:0,deg:'♭7'}]},
-    ]},
+    intervals:[0, 3, 10], degrees:['R','♭3','♭7'] },
 ];
 
+/* ---------- Derivazione dei voicing ---------- */
+
 /**
- * Calcola le posizioni reali (strIdx, fret, grado, nota, midi) di un voicing
- * per una data root. Ritorna null se il voicing esce dal manico (0-15).
+ * Deriva i voicing di una specie di accordo su una accordatura.
+ *
+ * Per ogni corda radice e ogni sottoinsieme di `m` corde (m = numero di
+ * intervalli della specie) che includono la radice e stanno sopra di essa in
+ * pitch (indici più alti = più acute, convenzione low→high), per ogni tasto
+ * radice 0..MAX_ROOT_FRET: assegna gli intervalli alle corde del sottoinsieme
+ * in ordine di pitch; il tasto di ogni intervallo è la prima posizione ≤ MAX_FRET che
+ * realizza il pitch class richiesto su quella corda. Mantiene solo le forme
+ * compatte (span ≤ MAX_FRET_SPAN, tasti 0..MAX_FRET) e deduplica per
+ * (corda radice, forma relativa), preferendo il tasto radice più basso.
+ *
+ * Ritorna fino a VOICING_LIMIT voicing etichettati "on <corda>", ordinati per
+ * corda radice (dalle più basse) — riproduce le forme classiche del vecchio
+ * library ("on E", "on A", "on D" su standard 4 corde).
  */
-export function computeDots(voicing, rootPc) {
-  let rootFret = (rootPc - CHORD_OPEN[voicing.rootStr] + 12) % 12;
-  const mk = rf => voicing.dots.map(d => ({
-    strIdx: voicing.rootStr - d.ds,
-    fret: rf + d.df,
-    deg: d.deg,
-    isRoot: d.deg === 'R',
-  }));
-  let frets = mk(rootFret);
-  if (frets.some(f => f.fret < 0)) { rootFret += 12; frets = mk(rootFret); }
-  for (const f of frets) {
-    if (f.strIdx < 0 || f.strIdx > 3 || f.fret < 0 || f.fret > 15) return null;
-    f.noteName = CHORD_NOTES[(CHORD_OPEN[f.strIdx] + f.fret) % 12];
-    f.midi = CHORD_MIDI[f.strIdx] + f.fret;
+export function deriveVoicings(tuning: Tuning, spec: ChordSpec, limit = VOICING_LIMIT): DerivedVoicing[] {
+  const n = tuning.strings;
+  const m = spec.intervals.length;
+  const found: { score: number; voicing: DerivedVoicing }[] = [];
+  const seen = new Set<string>();
+
+  for (let rootStr = 0; rootStr + m - 1 < n; rootStr++) {
+    // tutti i sottoinsiemi di m corde con min = rootStr, ordinate per pitch
+    for (const strSet of stringSubsets(n, rootStr, m)) {
+      for (let rootFret = 0; rootFret <= MAX_ROOT_FRET; rootFret++) {
+        const rootPc = (tuning.notes[rootStr] + rootFret) % 12;
+        const dots: ChordDot[] = [];
+        let ok = true;
+        for (let i = 0; i < m; i++) {
+          const s = strSet[i];
+          const need = (rootPc + spec.intervals[i]) % 12;
+          // fra i tasti che realizza l'intervallo su questa corda, scegli quello
+          // più vicino al tasto della root (le forme compatte del basso vivono
+          // attorno alla root); a parità, il tasto più basso.
+          let fret = -1;
+          for (let f = 0; f <= MAX_FRET; f++) {
+            if ((tuning.notes[s] + f) % 12 !== need) continue;
+            if (fret < 0 || Math.abs(f - rootFret) < Math.abs(fret - rootFret)) fret = f;
+          }
+          if (fret < 0) { ok = false; break; }
+          dots.push({
+            strIdx: s,
+            fret,
+            deg: spec.degrees[i],
+            isRoot: i === 0,
+            noteName: '', midi: 0,
+          });
+        }
+        if (!ok) continue;
+        // la root è il primo intervallo sulla prima corda del sottoinsieme
+        if (dots[0].strIdx !== rootStr) continue;
+        const frets = dots.map(d => d.fret);
+        if (Math.max(...frets) - Math.min(...frets) > MAX_FRET_SPAN) continue;
+        // dedup per (corda radice, forma relativa): il tasto radice più basso wins
+        const shape = dots.map(d => `${d.strIdx - rootStr}:${d.fret - rootFret}`).join(',');
+        const key = `${rootStr}|${shape}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const score = rootStr * 10000 + rootFret * 100 + (Math.max(...frets) - Math.min(...frets));
+        found.push({ score, voicing: complete(voicingFrom(dots, tuning.labels[rootStr]), tuning) });
+      }
+    }
   }
-  return frets;
+
+  found.sort((a, b) => a.score - b.score);
+  const out: DerivedVoicing[] = [];
+  for (const f of found) {
+    if (out.length >= limit) break;
+    out.push(f.voicing);
+  }
+  return out;
 }
 
-export function chordField(type, field, lang) {
-  return (type[lang] && type[lang][field]) || type.en[field];
+/** Sottoinsiemi di m indici in [0, n-1] con minimo fisso a `min`, in ordine. */
+function stringSubsets(n: number, min: number, m: number): number[][] {
+  const out: number[][] = [];
+  const rest = [];
+  for (let s = min + 1; s < n; s++) rest.push(s);
+  const comb = (start: number, chosen: number[]) => {
+    if (chosen.length === m - 1) { out.push([min, ...chosen]); return; }
+    for (let i = start; i < n; i++) comb(i + 1, [...chosen, i]);
+  };
+  comb(min + 1, []);
+  return out;
+}
+
+function voicingFrom(dots: ChordDot[], rootLabel: string): DerivedVoicing {
+  return { label: `on ${rootLabel}`, dots };
+}
+
+/** Completa note/midi risolvendo i dati mancanti rispetto alla tuning. */
+function complete(v: DerivedVoicing, tuning: Tuning): DerivedVoicing {
+  return {
+    label: v.label,
+    dots: v.dots.map(d => ({
+      ...d,
+      noteName: CHORD_NOTES[(tuning.notes[d.strIdx] + d.fret) % 12],
+      midi: tuning.midiBase[d.strIdx] + d.fret,
+    })),
+  };
+}
+
+/**
+ * Voicing per una specie di accordo, una root e una accordatura: DERIVA le
+ * forme sulla tuning e le trasporta sulla root richiesta (stessa forma
+ * relativa). Ritorna [] se nessuna forma resta sul manico (fret > MAX_FRET).
+ */
+export function chordVoicings(tuningKey: string, spec: ChordSpec, rootPc: number): DerivedVoicing[] {
+  const tuning = (TUNINGS as Record<string, Tuning>)[tuningKey];
+  if (!tuning) return [];
+  return deriveVoicings(tuning, spec)
+    .map(v => transpose(v, tuning, rootPc))
+    .filter((v): v is DerivedVoicing => v !== null);
+}
+
+/** Traspone un voicing (root a qualsiasi tasto) sulla root pc richiesta. */
+function transpose(v: DerivedVoicing, tuning: Tuning, rootPc: number): DerivedVoicing | null {
+  const rootDot = v.dots.find(d => d.isRoot);
+  if (!rootDot) return null;
+  const curPc = (tuning.notes[rootDot.strIdx] + rootDot.fret) % 12;
+  const shift = (rootPc - curPc + 12) % 12;
+  const dots = v.dots.map(d => {
+    const fret = d.fret + shift;
+    return {
+      ...d,
+      fret,
+      noteName: CHORD_NOTES[(tuning.notes[d.strIdx] + fret) % 12],
+      midi: tuning.midiBase[d.strIdx] + fret,
+    };
+  });
+  if (dots.some(d => d.fret < 0 || d.fret > MAX_FRET)) return null;
+  return { label: v.label, dots };
+}
+
+export function chordField(type: ChordSpec, field: 'name' | 'desc', lang: string): string {
+  const l = (lang === 'it' ? 'it' : 'en') as 'it' | 'en';
+  return type[l][field] || type.en[field];
 }
